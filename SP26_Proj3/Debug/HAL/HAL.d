@@ -1,22 +1,21 @@
 # FIXED
 
 HAL/HAL.obj: ../HAL/HAL.c
-HAL/HAL.obj: C:/Users/3wack/workspace_v10/empty_MSP_EXP432P401R_nortos_ccs/HAL/HAL.h
-HAL/HAL.obj: C:/Users/3wack/workspace_v10/empty_MSP_EXP432P401R_nortos_ccs/HAL/Button.h
-HAL/HAL.obj: C:/Users/3wack/workspace_v10/empty_MSP_EXP432P401R_nortos_ccs/HAL/Timer.h
+HAL/HAL.obj: C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/HAL.h
+HAL/HAL.obj: C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/Joystick.h
 HAL/HAL.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/driverlib.h
 HAL/HAL.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/adc14.h
-HAL/HAL.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdint.h
-HAL/HAL.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_stdint40.h
-HAL/HAL.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/stdint.h
-HAL/HAL.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_ti_config.h
-HAL/HAL.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/linkage.h
-HAL/HAL.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/cdefs.h
-HAL/HAL.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_types.h
-HAL/HAL.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_types.h
-HAL/HAL.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_stdint.h
-HAL/HAL.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_stdint.h
-HAL/HAL.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdbool.h
+HAL/HAL.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdint.h
+HAL/HAL.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_stdint40.h
+HAL/HAL.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/stdint.h
+HAL/HAL.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_ti_config.h
+HAL/HAL.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/linkage.h
+HAL/HAL.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/cdefs.h
+HAL/HAL.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_types.h
+HAL/HAL.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_types.h
+HAL/HAL.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_stdint.h
+HAL/HAL.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_stdint.h
+HAL/HAL.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdbool.h
 HAL/HAL.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/inc/msp.h
 HAL/HAL.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/inc/msp432p401r.h
 HAL/HAL.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/inc/msp_compatibility.h
@@ -55,30 +54,24 @@ HAL/HAL.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4
 HAL/HAL.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/wdt_a.h
 HAL/HAL.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/sysctl.h
 HAL/HAL.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/flash.h
-HAL/HAL.obj: C:/Users/3wack/workspace_v10/empty_MSP_EXP432P401R_nortos_ccs/HAL/LED.h
-HAL/HAL.obj: C:/Users/3wack/workspace_v10/empty_MSP_EXP432P401R_nortos_ccs/HAL/UART.h
-HAL/HAL.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/grlib/grlib.h
-HAL/HAL.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/assert.h
-HAL/HAL.obj: C:/Users/3wack/workspace_v10/empty_MSP_EXP432P401R_nortos_ccs/HAL/LcdDriver/Crystalfontz128x128_ST7735.h
-HAL/HAL.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/grlib/grlib.h
+HAL/HAL.obj: C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/Button.h
 
 ../HAL/HAL.c: 
-C:/Users/3wack/workspace_v10/empty_MSP_EXP432P401R_nortos_ccs/HAL/HAL.h: 
-C:/Users/3wack/workspace_v10/empty_MSP_EXP432P401R_nortos_ccs/HAL/Button.h: 
-C:/Users/3wack/workspace_v10/empty_MSP_EXP432P401R_nortos_ccs/HAL/Timer.h: 
+C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/HAL.h: 
+C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/Joystick.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/driverlib.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/adc14.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdint.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_stdint40.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/stdint.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_ti_config.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/linkage.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/cdefs.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_types.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_types.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_stdint.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_stdint.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdbool.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdint.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_stdint40.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/stdint.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_ti_config.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/linkage.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/cdefs.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_types.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_types.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_stdint.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_stdint.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdbool.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/inc/msp.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/inc/msp432p401r.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/inc/msp_compatibility.h: 
@@ -117,9 +110,4 @@ C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/wdt_a.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/sysctl.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/flash.h: 
-C:/Users/3wack/workspace_v10/empty_MSP_EXP432P401R_nortos_ccs/HAL/LED.h: 
-C:/Users/3wack/workspace_v10/empty_MSP_EXP432P401R_nortos_ccs/HAL/UART.h: 
-C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/grlib/grlib.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/assert.h: 
-C:/Users/3wack/workspace_v10/empty_MSP_EXP432P401R_nortos_ccs/HAL/LcdDriver/Crystalfontz128x128_ST7735.h: 
-C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/grlib/grlib.h: 
+C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/Button.h: 

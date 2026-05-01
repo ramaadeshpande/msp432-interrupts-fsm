@@ -1,20 +1,20 @@
 # FIXED
 
 proj3_main.obj: ../proj3_main.c
-proj3_main.obj: C:/Users/Rahul/Downloads/S26_Proj3_Starter/SP26_Proj3/LcdDriver/Crystalfontz128x128_ST7735.h
-proj3_main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdint.h
-proj3_main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_stdint40.h
-proj3_main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/stdint.h
-proj3_main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_ti_config.h
-proj3_main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/linkage.h
-proj3_main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/cdefs.h
-proj3_main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_types.h
-proj3_main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_types.h
-proj3_main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_stdint.h
-proj3_main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_stdint.h
+proj3_main.obj: C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/LcdDriver/Crystalfontz128x128_ST7735.h
+proj3_main.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdint.h
+proj3_main.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_stdint40.h
+proj3_main.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/stdint.h
+proj3_main.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_ti_config.h
+proj3_main.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/linkage.h
+proj3_main.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/cdefs.h
+proj3_main.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_types.h
+proj3_main.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_types.h
+proj3_main.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_stdint.h
+proj3_main.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_stdint.h
 proj3_main.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/driverlib.h
 proj3_main.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/adc14.h
-proj3_main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdbool.h
+proj3_main.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdbool.h
 proj3_main.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/inc/msp.h
 proj3_main.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/inc/msp432p401r.h
 proj3_main.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/inc/msp_compatibility.h
@@ -54,29 +54,31 @@ proj3_main.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp43
 proj3_main.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/sysctl.h
 proj3_main.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/flash.h
 proj3_main.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/grlib/grlib.h
-proj3_main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/assert.h
+proj3_main.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/assert.h
 proj3_main.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/grlib/grlib.h
-proj3_main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdio.h
-proj3_main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdarg.h
+proj3_main.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdio.h
+proj3_main.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdarg.h
 proj3_main.obj: ../HAL/Button.h
 proj3_main.obj: ../HAL/LED.h
 proj3_main.obj: ../HAL/Timer.h
+proj3_main.obj: ../HAL/UART.h
+proj3_main.obj: C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/HAL.h
 
 ../proj3_main.c: 
-C:/Users/Rahul/Downloads/S26_Proj3_Starter/SP26_Proj3/LcdDriver/Crystalfontz128x128_ST7735.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdint.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_stdint40.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/stdint.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_ti_config.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/linkage.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/cdefs.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_types.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_types.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_stdint.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_stdint.h: 
+C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/LcdDriver/Crystalfontz128x128_ST7735.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdint.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_stdint40.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/stdint.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/_ti_config.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/linkage.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/cdefs.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_types.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_types.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/machine/_stdint.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/sys/_stdint.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/driverlib.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/adc14.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdbool.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdbool.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/inc/msp.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/inc/msp432p401r.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/inc/msp_compatibility.h: 
@@ -116,10 +118,12 @@ C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/sysctl.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/flash.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/grlib/grlib.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/assert.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/assert.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/grlib/grlib.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdio.h: 
-C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdarg.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdio.h: 
+C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdarg.h: 
 ../HAL/Button.h: 
 ../HAL/LED.h: 
 ../HAL/Timer.h: 
+../HAL/UART.h: 
+C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/HAL.h: 

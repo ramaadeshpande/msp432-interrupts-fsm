@@ -152,3 +152,9 @@ bool SWTimer_expired(SWTimer* timer_p) {
     uint64_t elapsedCycles = SWTimer_elapsedCycles(timer_p);
     return elapsedCycles >= timer_p->cyclesToWait;
 }
+
+void startHWTimer(uint32_t waitTime_ms)
+{
+
+}
+

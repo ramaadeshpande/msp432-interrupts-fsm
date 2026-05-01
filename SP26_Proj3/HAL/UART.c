@@ -37,6 +37,7 @@ UART UART_construct(uint32_t moduleInstance, uint32_t port, uint32_t pins) {
   uart.config.msborLsbFirst = EUSCI_A_UART_LSB_FIRST;           // LSB First
   uart.config.numberofStopBits = EUSCI_A_UART_TWO_STOP_BITS;     // Two stop bits
   uart.config.dataLength = EUSCI_A_UART_8_BIT_LEN;              // Data length is 8 bits
+  uart.config.uartMode = EUSCI_A_UART_MODE;
 
   // Return the completed UART instance
   return uart;
