@@ -61,7 +61,7 @@ proj3_main.obj: C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdarg.h
 proj3_main.obj: ../HAL/Button.h
 proj3_main.obj: ../HAL/LED.h
 proj3_main.obj: ../HAL/Timer.h
-proj3_main.obj: ../HAL/UART.h
+proj3_main.obj: C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/UART.h
 proj3_main.obj: C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/HAL.h
 
 ../proj3_main.c: 
@@ -125,5 +125,5 @@ C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdarg.h:
 ../HAL/Button.h: 
 ../HAL/LED.h: 
 ../HAL/Timer.h: 
-../HAL/UART.h: 
+C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/UART.h: 
 C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/HAL.h: 

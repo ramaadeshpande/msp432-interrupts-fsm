@@ -10,20 +10,11 @@
 #include "HAL/Button.h"
 #include "HAL/LED.h"
 #include "HAL/Timer.h"
-#include "HAL/UART.h"
-
 /* HAL and Application includes */
-//#include <Application.h>
+#include <HAL/UART.h>
 #include <HAL/HAL.h>
-static UART uart;
 
 #define ONE_SEC_COUNT 48000000
-#define USB_UART_INSTANCE EUSCI_A0_BASE
-#define USB_UART_PORT GPIO_PORT_P1
-#define USB_UART_PINS \
-  (GPIO_PIN2 | GPIO_PIN3)  // The pins are given to you for guidance. Also,
-                           // because many students miss the parentheses
-
 uint32_t timePassed = 0; //time since starting HWtimer
 
 void initialize();
@@ -33,20 +24,24 @@ void main_loop(Graphics_Context *g_sContext_p);
 void sleep();
 
 extern void GPIO_clearInterruptFlag(uint_fast8_t selectedPort, uint_fast16_t selectedPins);
+extern void UART_clearInterruptFlag(uint_fast8_t selectedPort, uint_fast16_t selectedPins);
+
+extern void Timer32_clearInterruptFlag(uint32_t timer);
+extern void T32_INT2_IRQHandler();
+
+//timer expires, irq runs, timerexpired=true, main will check iftimerepired=true and if so, timepassed++
+//uart detects input, runs handler, sets flag to true, char is saved in main
+
+
 extern void Timer32_startTimer(uint32_t timer, bool oneShot);
-extern void UART_clearInterruptFlag(uint32_t moduleInstance, uint_fast8_t mask);
 extern uint32_t Timer32_getValue(uint32_t timer);
 
 // A boolean variable that is true when Timer32 is expired
-volatile bool TimerExpiredFlag = false;
+extern volatile bool TimerExpiredFlag;
+extern volatile bool uartModified;
 
-// A boolean variable that is true when uart character is detected
-volatile bool uartFlag = false;
-
-//REPLACE FOR FINAL SUBMISSION
-char enteredChar = '0';
-
-extern void GPIO_clearInterruptFlag(uint_fast8_t selectedPort, uint_fast16_t selectedPins);
+static UART uart;
+extern char enteredChar;
 
 //FSM for starting screens
 enum GameState{
@@ -54,11 +49,11 @@ enum GameState{
     MENU_SCREEN,
     BUTTON_SCREEN,
     TIMER_SCREEN,
-    UART_SCREEN
+    UART_SCREEN,
+    INSTRUCTIONS_SCREEN
 
 };
 typedef enum GameState GameState;
-
 GameState state = MENU_SCREEN;  // Determines which screen is currently shown
 
 
@@ -76,19 +71,9 @@ int main(void)
      You may choose to make a HAL struct and store the Graphics context in there
      instead. You may also choose to use the GFX struct from Guess the Color. */
     Graphics_Context g_sContext;
-
-    // UART - Construct a new UART instance
-    // Construct the UART module inside of this HAL struct
-    uart = UART_construct(USB_UART_INSTANCE, USB_UART_PORT, USB_UART_PINS);
-
-    // Enable the UART at 9600 BPS
-    // TODO: Call UART_SetBaud_Enable to achieve the above goal
-    UART_SetBaud_Enable(&uart, BAUD_9600); //pointer bc we need to modify original uart object
-    initUART();
-
     initGraphics(&g_sContext);
 
-
+    //ideally start with title screen for 2 sec
     drawMenuScreen(&g_sContext);
 
     while (1)
@@ -101,6 +86,7 @@ int main(void)
             {
 
             case MENU_SCREEN:
+
                 drawMenuScreen(&g_sContext);
                 if (buttons.BB1tapped)
                 {
@@ -108,35 +94,43 @@ int main(void)
                 }
                 if (buttons.BB2tapped)
                 {
-                    //screenState = INSTRUCTIONS_SCREEN;
+                    state = INSTRUCTIONS_SCREEN;
                 }
                 break;
             case BUTTON_SCREEN:
-
+                Graphics_clearDisplay(&g_sContext);
                 drawButtonScreen(&g_sContext);
 
                 if (buttons.LB2tapped)
                 {
                     state = TIMER_SCREEN;
-                    timePassed = 0;
-                    Graphics_clearDisplay(&g_sContext);
-
+                    //restart timer at 0 when screen starts
+                    timePassed = 0; //time since starting HWtimer (maybe start at -1 for final submission)
                 }
                 break;
 
             case TIMER_SCREEN:
-
+                Graphics_clearDisplay(&g_sContext);
                 drawTimerScreen(&g_sContext);
+
                 if (buttons.LB2tapped)
                 {
-
                     state = UART_SCREEN;
-                    Graphics_clearDisplay(&g_sContext);
                 }
                 break;
+
             case UART_SCREEN:
+                Graphics_clearDisplay(&g_sContext);
                 drawUartScreen(&g_sContext);
                 break;
+
+            case INSTRUCTIONS_SCREEN:
+                Graphics_clearDisplay(&g_sContext);
+                drawInstructionsScreen(&g_sContext);
+                if (buttons.BB2tapped)
+                {
+                    state = MENU_SCREEN;
+                }
      default:
         break;
             }
@@ -177,20 +171,20 @@ int main(void)
 
 
 
-        //timer stuff
-        // If the timer32 has expired
-        if (Timer32_getValue(TIMER32_0_BASE) == 0)
-        {
-            // Toggle the LED
-            timePassed++;
 
-            // since the timer is in one-shot mode, we have to restart it to get a periodic behavior
-            Timer32_setCount(TIMER32_0_BASE, ONE_SEC_COUNT);
-            Timer32_startTimer(TIMER32_0_BASE, true);
+
+
+
+        if (TimerExpiredFlag == true)
+        {
+            timePassed++;
+            //reset expired flag
+            TimerExpiredFlag = false;
+
         }
 
-    }
 
+    }
 
 }
 
@@ -227,13 +221,9 @@ void initialize()
     initButtons();
 
     // add any other initializations here
-    // Initialize the timer
-    Timer32_initModule(TIMER32_0_BASE, // There are two timers, we are using the one with the index 0
-                       TIMER32_PRESCALER_1, // The prescaler value is 1; The clock is not divided before feeding the counter
-                       TIMER32_32BIT, // The counter is used in 32-bit mode; the alternative is 16-bit mode
-                       TIMER32_PERIODIC_MODE); //This options is irrelevant for a one-shot timer
-    Timer32_setCount(TIMER32_0_BASE, ONE_SEC_COUNT);  // The count related to the period of the timer
-    Timer32_startTimer(TIMER32_0_BASE, true); // start the timer in one shot mode.
+    initTimer();
+    initUart();
+
 
 }
 
@@ -365,6 +355,37 @@ void initJSB() {
     Interrupt_enableInterrupt(INT_PORT4);
 
 }
+
+void initTimer()
+{
+    // Initialize the timers needed for debouncing
+    Timer32_initModule(TIMER32_1_BASE, // There are two timers, we are using the one with the index 0
+                       TIMER32_PRESCALER_1, // The prescaler value is 1; The clock is not divided before feeding the counter
+                       TIMER32_32BIT, // The counter is used in 32-bit mode; the alternative is 16-bit mode
+                       TIMER32_PERIODIC_MODE); //This options is irrelevant for a one-shot timer
+
+    // register the TimerExpired() function as the ISR for Timer32_0
+    Timer32_registerInterrupt(INT_T32_INT2, T32_INT2_IRQHandler);
+
+    Timer32_clearInterruptFlag(TIMER32_1_BASE);
+    Timer32_enableInterrupt(TIMER32_1_BASE);
+    Interrupt_enableInterrupt(INT_T32_INT2);
+
+    //start timer
+    // since the timer is in one-shot mode, restart it to get periodic behavior
+    Timer32_setCount(TIMER32_1_BASE, ONE_SEC_COUNT);
+    Timer32_startTimer(TIMER32_1_BASE, false);
+
+}
+void initUart()
+{
+    uart = UART_construct(USB_UART_INSTANCE, USB_UART_PORT, USB_UART_PINS); //from uart.h define statements
+    UART_SetBaud_Enable(&uart, BAUD_9600);
+    UART_clearInterruptFlag(EUSCI_A0_BASE, EUSCI_A_UART_RECEIVE_INTERRUPT_FLAG);
+    UART_enableInterrupt(EUSCI_A0_BASE, EUSCI_A_UART_RECEIVE_INTERRUPT_FLAG);
+    Interrupt_enableInterrupt(INT_EUSCIA0);
+}
+
 /**
  * Clears the entire screen to make room for the next screen in the FSM.
  *
@@ -385,8 +406,7 @@ void eraseScreen(Graphics_Context *g_sContext_p)
 void drawMenuScreen(Graphics_Context *g_sContext_p)
 {
 
-    //Clear the screen from any old state
-    eraseScreen(g_sContext_p);
+
 
     Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_WHITE);
     Graphics_drawString(g_sContext_p, (int8_t*) "Project 3", -1, 15, 10, true);
@@ -401,7 +421,6 @@ void drawButtonScreen(Graphics_Context *g_sContext_p)
 {
 
 
-
     Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_WHITE);
     Graphics_drawString(g_sContext_p, (int8_t*) "Project 3 - Buttons", -1, 0, 10, true);
     Graphics_drawString(g_sContext_p, (int8_t*) "Press various buttons", -1, 0, 25,
@@ -414,21 +433,19 @@ void drawButtonScreen(Graphics_Context *g_sContext_p)
 void drawTimerScreen(Graphics_Context *g_sContext_p)
 {
 
-
     Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_WHITE);
     Graphics_drawString(g_sContext_p, (int8_t*) "Project 3 - HW Timer", -1, 0, 10, true);
     //Graphics_drawString(g_sContext_p, (int8_t*) "Press various buttons", -1, 0, 25,
                         //true);
 
-
     char timePassedStr[10];
     sprintf(timePassedStr, "%d", timePassed);
-    Graphics_drawString(g_sContext_p, (int8_t*) "Timer Count", -1, 0, 80, true);
-    Graphics_drawString(g_sContext_p, (int8_t*) timePassedStr, -1, 75, 80, true);
 
-
+    Graphics_drawString(g_sContext_p, (int8_t*) "Timer Count", -1, 0, 40, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) timePassedStr, -1, 75, 40, true);
 
 }
+
 void drawUartScreen(Graphics_Context *g_sContext_p)
 {
     Graphics_drawString(g_sContext_p, (int8_t*) "Project 3 - UART", -1, 0, 10, true);
@@ -447,42 +464,9 @@ void drawUartScreen(Graphics_Context *g_sContext_p)
 
 
 }
-
-void initUART()
+void drawInstructionsScreen(Graphics_Context *g_sContext_p)
 {
-    UART_clearInterruptFlag(EUSCI_A0_BASE, EUSCI_A_UART_RECEIVE_INTERRUPT_FLAG);
-    UART_enableInterrupt(EUSCI_A0_BASE, EUSCI_A_UART_RECEIVE_INTERRUPT_FLAG);
-    Interrupt_enableInterrupt(INT_EUSCIA0);
+    Graphics_drawString(g_sContext_p, (int8_t*) "Instructions", -1, 0, 10, true);
 
 }
-
-//for UART
-void EUSCIA0_IRQHandler() {
-//EUSCI_A0_BASE
-    if (UART_getInterruptStatus(EUSCI_A0_BASE,
-                                EUSCI_A_UART_RECEIVE_INTERRUPT_FLAG))
-    {
-        //save entered character to later print
-        enteredChar = UART_receiveData(EUSCI_A0_BASE);
-        //check with mobaxterm echo
-        UART_transmitData(EUSCI_A0_BASE, enteredChar);  // echo back to MobaXterm
-
-        uartFlag = true;
-
-    }
-    // The very critical step to make sure once we leave ISR, we don't come back to ISR again.
-    // This tells the GPIO, the CPU has heard the interrupt and it should clear it.
-    UART_clearInterruptFlag(EUSCI_A0_BASE,
-                            EUSCI_A_UART_RECEIVE_INTERRUPT_FLAG);
-
-}
-char interpretIncomingChar(char rxChar)
-{
-    // The character to return back to sender. By default, we assume the letter
-    // to send back is an 'O' (assume the character is an "other" character)
-    char enteredChar = rxChar;
-
-    return (enteredChar);
-}
-
 

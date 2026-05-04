@@ -11,6 +11,8 @@
 /** The reference counter which tracks how many rollovers have occurred. Used in
  * timing SWTimers. */
 static volatile uint64_t hwTimerRollovers;
+// A boolean variable that is true when Timer32 is expired
+volatile bool TimerExpiredFlag = false;
 
 /**
  * The ISR used to increment the total number of rollovers which have passed.
@@ -73,7 +75,7 @@ void InitSystemTiming() {
     // Clear the interrupt flag and enable it. Clearing it gaurantees that we
     // don't get a "leftover" interrupt
     Timer32_clearInterruptFlag(TIMER32_0_BASE);
-    Interrupt_enableInterrupt(INT_T32_INT1);
+    Interrupt_enableInterrupt(INT_T32_INT2);
 
     // Enable interrupts again, after all system timing has been set up properly
     Interrupt_enableMaster();
@@ -158,3 +160,12 @@ void startHWTimer(uint32_t waitTime_ms)
 
 }
 
+void T32_INT2_IRQHandler()
+{
+    //if timer is expired, come here for interrupt
+    // We use this global variable to communicate with the main
+    TimerExpiredFlag = true;
+
+    // We tell the Timer32 to remove the interrupt as we already handled it.
+    Timer32_clearInterruptFlag(TIMER32_1_BASE);
+}

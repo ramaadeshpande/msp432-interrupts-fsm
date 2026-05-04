@@ -8,6 +8,8 @@
 
 #include <HAL/Timer.h>
 #include <HAL/UART.h>
+volatile bool uartModified = false;
+char enteredChar = ' ';
 
 /**
  * Initializes the UART module except for the baudrate generation
@@ -38,6 +40,7 @@ UART UART_construct(uint32_t moduleInstance, uint32_t port, uint32_t pins) {
   uart.config.numberofStopBits = EUSCI_A_UART_TWO_STOP_BITS;     // Two stop bits
   uart.config.dataLength = EUSCI_A_UART_8_BIT_LEN;              // Data length is 8 bits
   uart.config.uartMode = EUSCI_A_UART_MODE;
+
 
   // Return the completed UART instance
   return uart;
@@ -101,4 +104,17 @@ void UART_sendString(UART* uart_p, char *str) {
     while (*str != '\0') {
         UART_transmitData(uart_p->moduleInstance, *str++);
     }
+}
+void EUSCIA0_IRQHandler()
+{
+    if (UART_getInterruptStatus(EUSCI_A0_BASE, EUSCI_A_UART_RECEIVE_INTERRUPT_FLAG))
+    {
+        enteredChar = UART_receiveData(EUSCI_A0_BASE);
+        uartModified = true;
+
+        // The very critical step to make sure once we leave ISR, we don't come back to ISR again.
+        // This tells the GPIO, the CPU has heard the interrupt and it should clear it.
+        UART_clearInterruptFlag(EUSCI_A0_BASE, EUSCI_A_UART_RECEIVE_INTERRUPT_FLAG);
+    }
+
 }
