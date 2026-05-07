@@ -11,9 +11,9 @@
 #define UP_THRESHOLD 13000
 #define DOWN_THRESHOLD 3000
 
-volatile bool joystickModified = false;
-volatile int xCoordinate = 0;
-volatile int yCoordinate = 0;
+static volatile bool joystickModified = false;
+static volatile int xCoordinate = 0;
+static volatile int yCoordinate = 0;
 
 enum _JoystickDebounceStateLeft { LEFT, NOT_LEFT };
 typedef enum _JoystickDebounceStateLeft _JoystickDebounceStateLeft;
@@ -240,9 +240,30 @@ void ADC14_IRQHandler()
 
 
     }
+}
 
-    //retrigger ADC
-    //ADC14_toggleConversionTrigger();
+//getter/setter functions to use in main
+void setJoystickModifiedTrue()
+{
+    joystickModified = true;
+}
+int getXCoordinate()
+{
+    return xCoordinate;
+}
+
+int getYCoordinate()
+{
+    return yCoordinate;
+}
+void setJoystickModifiedFalse()
+{
+    joystickModified = false;
+
+}
+bool getJoystickModified()
+{
+    return joystickModified;
 }
 
 

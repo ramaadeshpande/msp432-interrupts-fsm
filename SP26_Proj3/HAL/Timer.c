@@ -12,7 +12,7 @@
  * timing SWTimers. */
 static volatile uint64_t hwTimerRollovers;
 // A boolean variable that is true when Timer32 is expired
-volatile bool TimerExpiredFlag = false;
+static volatile bool TimerExpiredFlag = false;
 static volatile int numTicks = 0;
 
 /**
@@ -161,8 +161,9 @@ void startHWTimer(uint32_t waitTime_ms)
 {
 
 }
-
-void T32_INT2_IRQHandler()
+// This is also an ISR, but we picked our own name.
+// Since we picked the name, we have to register this function to become an official ISR
+void TimerExpired()
 {
     //retrigger
     ADC14_toggleConversionTrigger();
@@ -180,4 +181,18 @@ void T32_INT2_IRQHandler()
 
     // We tell the Timer32 to remove the interrupt as we already handled it.
     Timer32_clearInterruptFlag(TIMER32_1_BASE);
+}
+
+//getters/setters for main
+void setTimerExpiredFlagTrue()
+{
+    TimerExpiredFlag = true;
+}
+void setTimerExpiredFlagFalse()
+{
+    TimerExpiredFlag = false;
+}
+bool getTimerExpiredFlag()
+{
+    return TimerExpiredFlag;
 }

@@ -10,6 +10,7 @@ GEN_OPTS__FLAG :=
 GEN_CMDS__FLAG := 
 
 ORDERED_OBJS += \
+"./dino.obj" \
 "./proj3_main.obj" \
 "./system_msp432p401r.obj" \
 "./HAL/Button.obj" \
@@ -176,8 +177,8 @@ SP26_Proj3.hex: $(EXE_OUTPUTS)
 # Other Targets
 clean:
 	-$(RM) $(BIN_OUTPUTS__QUOTED)$(EXE_OUTPUTS__QUOTED)
-	-$(RM) "proj3_main.obj" "system_msp432p401r.obj" "HAL\Button.obj" "HAL\HAL.obj" "HAL\Joystick.obj" "HAL\LED.obj" "HAL\Timer.obj" "HAL\UART.obj" "LcdDriver\Crystalfontz128x128_ST7735.obj" "LcdDriver\HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj" "ccs\startup_msp432p401r_ccs.obj" 
-	-$(RM) "proj3_main.d" "system_msp432p401r.d" "HAL\Button.d" "HAL\HAL.d" "HAL\Joystick.d" "HAL\LED.d" "HAL\Timer.d" "HAL\UART.d" "LcdDriver\Crystalfontz128x128_ST7735.d" "LcdDriver\HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.d" "ccs\startup_msp432p401r_ccs.d" 
+	-$(RM) "dino.obj" "proj3_main.obj" "system_msp432p401r.obj" "HAL\Button.obj" "HAL\HAL.obj" "HAL\Joystick.obj" "HAL\LED.obj" "HAL\Timer.obj" "HAL\UART.obj" "LcdDriver\Crystalfontz128x128_ST7735.obj" "LcdDriver\HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj" "ccs\startup_msp432p401r_ccs.obj" 
+	-$(RM) "dino.d" "proj3_main.d" "system_msp432p401r.d" "HAL\Button.d" "HAL\HAL.d" "HAL\Joystick.d" "HAL\LED.d" "HAL\Timer.d" "HAL\UART.d" "LcdDriver\Crystalfontz128x128_ST7735.d" "LcdDriver\HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.d" "ccs\startup_msp432p401r_ccs.d" 
 	-@echo 'Finished clean'
 	-@echo ' '
 

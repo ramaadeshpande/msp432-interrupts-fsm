@@ -8,8 +8,8 @@
 
 #include <HAL/Timer.h>
 #include <HAL/UART.h>
-volatile bool uartModified = false;
-char enteredChar = ' ';
+static volatile bool uartModified = false;
+static volatile char enteredChar = ' ';
 
 /**
  * Initializes the UART module except for the baudrate generation
@@ -117,4 +117,25 @@ void EUSCIA0_IRQHandler()
         UART_clearInterruptFlag(EUSCI_A0_BASE, EUSCI_A_UART_RECEIVE_INTERRUPT_FLAG);
     }
 
+}
+
+//getter/setter fucntions for main
+bool getUartModified()
+{
+    return uartModified;
+}
+
+void setUartModifiedFalse()
+{
+    uartModified = false;
+}
+
+char getEnteredChar()
+{
+    return enteredChar;
+}
+
+void resetChar()
+{
+    enteredChar = ' ';
 }

@@ -44,6 +44,8 @@ typedef enum CursorState CursorState;
 //copied from Application.h struct in Projects 1/2
 typedef struct {
     SWTimer timer;    // General-purpose timer for when screens must disappear
+    SWTimer buzzerTimer;
+    bool checkBuzzer;
 
     uint32_t timePassed; //time since entering screen
     bool screenChange; //if screen needs to be updated

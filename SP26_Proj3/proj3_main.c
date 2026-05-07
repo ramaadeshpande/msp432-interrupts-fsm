@@ -19,7 +19,6 @@
 #define ONE_SEC_COUNT 48000000
 #define JOYSTICK_SEC_COUNT 4800000
 
-
 //PWM stuff
 // TODO: Put the correct load value for the PWM period in terms of counter
 // cycles based on request PWM frequency,
@@ -63,6 +62,16 @@
 #define GREEN_OFF_CYCLES ((1 - DUTY_CYCLE_FRACTION_GREEN) * PWM_PERIOD_CYCLES)
 #define GREEN_COMPARE_CYCLES GREEN_OFF_CYCLES
 
+
+//buzzer stuff
+#define BUZZER_PWM_PERIOD_CYCLES 284
+#define BUZZER_DUTY_CYCLE_FRACTION 0.5
+#define BUZZER_ON_CYCLES (BUZZER_DUTY_CYCLE_FRACTION * BUZZER_PWM_PERIOD_CYCLES)
+#define BUZZER_OFF_CYCLES ((1 - BUZZER_DUTY_CYCLE_FRACTION) * BUZZER_PWM_PERIOD_CYCLES)
+#define BUZZER_COMPARE_CYCLES BUZZER_OFF_CYCLES
+#define BUZZER_TIMER TIMER_A0_BASE
+#define BUZZER_CHANNEL TIMER_A_CAPTURECOMPARE_REGISTER_4
+
 void initialize();
 
 void initGraphics(Graphics_Context *g_sContext_p);
@@ -75,6 +84,10 @@ extern void Timer32_clearInterruptFlag(uint32_t timer);
 extern void Joystick_clearInterruptFlag(uint_fast8_t selectedPort, uint_fast16_t selectedPins);
 
 extern void T32_INT2_IRQHandler();
+extern void TimerExpired(void);
+
+//import image
+extern const Graphics_Image dino8BPP_UNCOMP;
 
 //timer expires, irq runs, timerexpired=true, main will check iftimerepired=true and if so, timepassed++
 //uart detects input, runs handler, sets flag to true, char is saved in main
@@ -83,10 +96,6 @@ extern void T32_INT2_IRQHandler();
 extern void Timer32_startTimer(uint32_t timer, bool oneShot);
 extern uint32_t Timer32_getValue(uint32_t timer);
 
-// A boolean variable that is true when Timer32 is expired
-extern volatile bool TimerExpiredFlag;
-extern volatile bool uartModified;
-extern volatile bool joystickModified;
 
 
 
@@ -94,8 +103,7 @@ extern volatile bool joystickModified;
 static UART uart;
 static Joystick joystick;
 extern char enteredChar;
-extern volatile int xCoordinate;
-extern volatile int yCoordinate;
+
 
 
 /**
@@ -111,6 +119,9 @@ Application Application_construct()
     //title screen 2 second timer
     app.timer = SWTimer_construct(TITLE_SCREEN_WAIT);
     SWTimer_start(&app.timer);
+    //SW timer to stop buzzer after 1 sec
+    app.buzzerTimer = SWTimer_construct(1000);
+    app.checkBuzzer = false; //default not expired
 
 
 
@@ -200,6 +211,7 @@ int main(void)
                 }
                 if (buttons.LB2tapped)
                 {
+                    playBuzzer(&app);
                     app.state = TIMER_SCREEN;
                     //restart timer at 0 when screen starts
                     app.timePassed = 0; //time since starting HWtimer (maybe start at -1 for final submission)
@@ -219,6 +231,7 @@ int main(void)
 
                 if (buttons.LB2tapped)
                 {
+                    playBuzzer(&app);
                     app.state = UART_SCREEN;
                     Graphics_clearDisplay(&g_sContext);
                     app.screenChange = true; //change on screen that must be reflected
@@ -227,15 +240,16 @@ int main(void)
                 break;
 
             case UART_SCREEN:
-                if (app.screenChange || uartModified)
+                if (app.screenChange || getUartModified())
                 {
                     drawUartScreen(&g_sContext, &app);
                     app.screenChange = false;
-                    uartModified = false;
+                    setUartModifiedFalse();
                 }
                 if (buttons.LB2tapped)
                 {
-                    enteredChar = ' '; //reset uart char value
+                    resetChar(); //reset uart char value
+                    playBuzzer(&app);
                     app.state = JOYSTICK_SCREEN;
                     Graphics_clearDisplay(&g_sContext);
                     ADC14_clearInterruptFlag(ADC_INT1);
@@ -247,14 +261,15 @@ int main(void)
                 }
                 break;
             case JOYSTICK_SCREEN:
-                if (app.screenChange || joystickModified)
+                if (app.screenChange || getJoystickModified())
                 {
                     drawJoystickScreen(&g_sContext);
                     app.screenChange = false;
-                    joystickModified = false;
+                    setJoystickModifiedFalse();
                 }
                 if (buttons.LB2tapped)
                 {
+                    playBuzzer(&app);
                     app.state = COLOR_MIXER_SCREEN;
                     //reset values on screen
                     app.redVal = 0;
@@ -292,6 +307,7 @@ int main(void)
                 }
                 if (buttons.LB2tapped)
                 {
+                    playBuzzer(&app);
                     app.state = BUTTON_SCREEN;
                     Graphics_clearDisplay(&g_sContext);
                     app.screenChange = true; //change on screen that must be reflected
@@ -386,7 +402,7 @@ int main(void)
 
 
 
-        if (TimerExpiredFlag == true)
+        if (getTimerExpiredFlag())
         {
             app.timePassed++;
 
@@ -396,9 +412,18 @@ int main(void)
 
             }
 
-            TimerExpiredFlag = false;
+            setTimerExpiredFlagFalse();
         }
 
+        if (SWTimer_expired(&app.buzzerTimer) && app.checkBuzzer == true)
+        {
+            Timer_A_stopTimer(BUZZER_TIMER);
+            GPIO_setAsOutputPin(GPIO_PORT_P2, GPIO_PIN7);
+            GPIO_setOutputLowOnPin(GPIO_PORT_P2, GPIO_PIN7);
+            SWTimer_start(&app.buzzerTimer);
+            app.checkBuzzer = false;
+
+        }
 
     }
 
@@ -442,7 +467,8 @@ void initialize()
     initJoystick();
     initPWMPins();
     initColorPWM();
-
+    initBuzzerPWMPins();
+    //initBuzzerPWM();
 
 }
 
@@ -584,7 +610,8 @@ void initTimer()
                        TIMER32_PERIODIC_MODE); //This options is irrelevant for a one-shot timer
 
     // register the TimerExpired() function as the ISR for Timer32_0
-    Timer32_registerInterrupt(INT_T32_INT2, T32_INT2_IRQHandler);
+    //Timer32_registerInterrupt(INT_T32_INT2, T32_INT2_IRQHandler);
+    Interrupt_registerInterrupt(INT_T32_INT2, TimerExpired);
 
     Timer32_clearInterruptFlag(TIMER32_1_BASE);
     Timer32_enableInterrupt(TIMER32_1_BASE);
@@ -615,6 +642,7 @@ void initJoystick()
 
 void drawTitleScreen(Graphics_Context *g_sContext_p)
 {
+    Graphics_drawImage(g_sContext_p, &dino8BPP_UNCOMP, 24, 55);
     Graphics_drawString(g_sContext_p, (int8_t*) "Project 3", -1, 15, 10, true);
     Graphics_drawString(g_sContext_p, (int8_t*) "Ramaa Deshpande", -1, 15, 25, true);
     Graphics_drawString(g_sContext_p, (int8_t*) "Spring 2026", -1, 15, 40, true);
@@ -694,7 +722,7 @@ void drawUartScreen(Graphics_Context *g_sContext_p)
     //might need to change logic for bigger chars??
     //could use sprintf??
     char enteredCharStr[2];
-    enteredCharStr[0] = enteredChar;
+    enteredCharStr[0] = getEnteredChar();
     enteredCharStr[1] = '\0';
     Graphics_drawString(g_sContext_p, (int8_t*) enteredCharStr, -1, 75, 100, true);
 
@@ -703,9 +731,9 @@ void drawUartScreen(Graphics_Context *g_sContext_p)
 void drawJoystickScreen(Graphics_Context *g_sContext_p)
 {
     char xStr[20];
-    sprintf(xStr, "%d", xCoordinate);
+    sprintf(xStr, "%d", getXCoordinate());
     char yStr[20];
-    sprintf(yStr, "%d", yCoordinate);
+    sprintf(yStr, "%d", getYCoordinate());
 
     Graphics_drawString(g_sContext_p, (int8_t*) "Project 3 - Joystick", -1, 0, 10, true);
     Graphics_drawString(g_sContext_p, (int8_t*) "X Value:", -1, 0, 100, true);
@@ -936,6 +964,24 @@ void initColorPWM()
     Timer_A_generatePWM(GREEN_TIMER, &pwmConfig_green);
 }
 
+void initBuzzerPWM()
+{
+    Timer_A_PWMConfig pwmConfig_buzzer;
+    pwmConfig_buzzer.clockSource =
+        TIMER_A_CLOCKSOURCE_SMCLK;
+    pwmConfig_buzzer.clockSourceDivider = TIMER_A_CLOCKSOURCE_DIVIDER_24;
+    pwmConfig_buzzer.compareOutputMode =
+            TIMER_A_OUTPUTMODE_RESET_SET;
+    pwmConfig_buzzer.compareRegister =
+            BUZZER_CHANNEL;
+    pwmConfig_buzzer.timerPeriod =
+            BUZZER_PWM_PERIOD_CYCLES;
+    pwmConfig_buzzer.dutyCycle =
+            BUZZER_COMPARE_CYCLES;
+    Timer_A_generatePWM(BUZZER_TIMER, &pwmConfig_buzzer);
+
+}
+
 void initPWMPins() {
   // For the Blue LED, we first configure it as a GPIO and turn it off
   // Then, we configure it to work as output channel of a timer
@@ -957,9 +1003,25 @@ void initPWMPins() {
                                               GPIO_PRIMARY_MODULE_FUNCTION);
 }
 
+void initBuzzerPWMPins() {
+  GPIO_setAsOutputPin(GPIO_PORT_P2, GPIO_PIN7);
+  GPIO_setOutputLowOnPin(GPIO_PORT_P2, GPIO_PIN7);
+  GPIO_setAsPeripheralModuleFunctionOutputPin(GPIO_PORT_P2, GPIO_PIN7,
+                                              GPIO_PRIMARY_MODULE_FUNCTION);
+}
 void resetBLED()
 {
     Timer_A_setCompareValue(RED_TIMER, RED_CHANNEL, 0);
     Timer_A_setCompareValue(GREEN_TIMER, GREEN_CHANNEL, 0);
     Timer_A_setCompareValue(BLU_TIMER, BLU_CHANNEL, 0);
 }
+
+
+void playBuzzer(Application *app)
+{
+    initBuzzerPWMPins();   //reset pins to output high
+    initBuzzerPWM();
+    SWTimer_start(&app->buzzerTimer);
+    app->checkBuzzer = true; //set to expired after playing
+}
+
