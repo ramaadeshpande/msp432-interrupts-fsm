@@ -13,9 +13,55 @@
 /* HAL and Application includes */
 #include <HAL/UART.h>
 #include <HAL/HAL.h>
+#include <Application.h>
+#include <HAL/Joystick.h>
 
 #define ONE_SEC_COUNT 48000000
-uint32_t timePassed = 0; //time since starting HWtimer
+#define JOYSTICK_SEC_COUNT 4800000
+
+
+//PWM stuff
+// TODO: Put the correct load value for the PWM period in terms of counter
+// cycles based on request PWM frequency,
+//       processor clock source of 3MHz and clock divider chosen in this project
+#define PWM_PERIOD_CYCLES 1250
+
+// Duty cycle as a fraction (between 0 and 1)
+#define DUTY_CYCLE_FRACTION_BLUE 0
+
+// The number of on cycles (Timer_A counter cycles)
+#define BLUE_ON_CYCLES (DUTY_CYCLE_FRACTION_BLUE * PWM_PERIOD_CYCLES)
+
+// The number of off cycles (Timer_A counter cycles)
+#define BLUE_OFF_CYCLES ((1 - DUTY_CYCLE_FRACTION_BLUE) * PWM_PERIOD_CYCLES)
+
+// Since we start at "off" cycle, the first change comes once the number of
+// "off" cycles are over With a different starting point or a different timer_A
+// mode, this value could be different to achieve the same duty cycle
+#define BLU_COMPARE_CYCLES BLUE_OFF_CYCLES
+
+// The below set of choices are not programmer's.
+// We need to study the Booster board and Launchpad board diagrams for this
+// info.
+
+// The BLUE LED is wired to TA2.1.
+// As the programmer we cannot change this. It is decided by the board designer
+#define BLU_TIMER TIMER_A2_BASE
+#define BLU_CHANNEL TIMER_A_CAPTURECOMPARE_REGISTER_1
+#define RED_TIMER TIMER_A0_BASE
+#define RED_CHANNEL TIMER_A_CAPTURECOMPARE_REGISTER_3
+#define GREEN_TIMER TIMER_A0_BASE
+#define GREEN_CHANNEL TIMER_A_CAPTURECOMPARE_REGISTER_1  //A0 so wont conflict with blue also being register 1
+
+#define DUTY_CYCLE_FRACTION_RED 0
+#define RED_ON_CYCLES (DUTY_CYCLE_FRACTION_RED * PWM_PERIOD_CYCLES)
+#define RED_OFF_CYCLES ((1 - DUTY_CYCLE_FRACTION_RED) * PWM_PERIOD_CYCLES)
+#define RED_COMPARE_CYCLES RED_OFF_CYCLES
+
+#define DUTY_CYCLE_FRACTION_GREEN 0
+#define GREEN_ON_CYCLES (DUTY_CYCLE_FRACTION_GREEN * PWM_PERIOD_CYCLES)
+#define GREEN_OFF_CYCLES ((1 - DUTY_CYCLE_FRACTION_GREEN) * PWM_PERIOD_CYCLES)
+#define GREEN_COMPARE_CYCLES GREEN_OFF_CYCLES
 
 void initialize();
 
@@ -25,8 +71,9 @@ void sleep();
 
 extern void GPIO_clearInterruptFlag(uint_fast8_t selectedPort, uint_fast16_t selectedPins);
 extern void UART_clearInterruptFlag(uint_fast8_t selectedPort, uint_fast16_t selectedPins);
-
 extern void Timer32_clearInterruptFlag(uint32_t timer);
+extern void Joystick_clearInterruptFlag(uint_fast8_t selectedPort, uint_fast16_t selectedPins);
+
 extern void T32_INT2_IRQHandler();
 
 //timer expires, irq runs, timerexpired=true, main will check iftimerepired=true and if so, timepassed++
@@ -39,23 +86,49 @@ extern uint32_t Timer32_getValue(uint32_t timer);
 // A boolean variable that is true when Timer32 is expired
 extern volatile bool TimerExpiredFlag;
 extern volatile bool uartModified;
+extern volatile bool joystickModified;
+
+
+
 
 static UART uart;
+static Joystick joystick;
 extern char enteredChar;
+extern volatile int xCoordinate;
+extern volatile int yCoordinate;
 
-//FSM for starting screens
-enum GameState{
-    TITLE_SCREEN,
-    MENU_SCREEN,
-    BUTTON_SCREEN,
-    TIMER_SCREEN,
-    UART_SCREEN,
-    INSTRUCTIONS_SCREEN
 
-};
-typedef enum GameState GameState;
-GameState state = MENU_SCREEN;  // Determines which screen is currently shown
+/**
+ * The main constructor for your application. This function should initialize
+ * each of the FSMs which implement the application logic of your project.
+ *
+ * @return a completely initialized Application object
+ */
+Application Application_construct()
+{
+    Application app;
 
+    //title screen 2 second timer
+    app.timer = SWTimer_construct(TITLE_SCREEN_WAIT);
+    SWTimer_start(&app.timer);
+
+
+
+    // Initialization of FSM variables
+    app.state = TITLE_SCREEN;
+    app.cursorState = RED_CURSOR;
+
+    app.timePassed = 0;
+    app.screenChange = true;
+    app.redVal = 0;
+    app.greenVal = 0;
+    app.blueVal = 0;
+    app.redDutyCycleVal = 0;
+    app.greenDutyCycleVal = 0;
+    app.blueDutyCycleVal = 0;
+
+    return app;
+}
 
 
 
@@ -63,9 +136,12 @@ GameState state = MENU_SCREEN;  // Determines which screen is currently shown
 int main(void)
 {
     // Stop Watchdog Timer - THIS SHOULD ALWAYS BE THE FIRST LINE OF YOUR MAIN
-    //WDT_A_holdTimer();
+    WDT_A_holdTimer();
+
 
     initialize();
+
+    Application app = Application_construct();
 
     /* Graphics context. Works in the same as it did in the previous projects.
      You may choose to make a HAL struct and store the Graphics context in there
@@ -73,8 +149,7 @@ int main(void)
     Graphics_Context g_sContext;
     initGraphics(&g_sContext);
 
-    //ideally start with title screen for 2 sec
-    drawMenuScreen(&g_sContext);
+    drawTitleScreen(&g_sContext);
 
     while (1)
     {
@@ -82,92 +157,228 @@ int main(void)
         sleep();
 
         buttons_t buttons = updateButtons(); //update button states
-        switch (state)
+        switch (app.state)
             {
+        case TITLE_SCREEN:
+            if (SWTimer_expired(&app.timer))
+            {
+                app.state = MENU_SCREEN;
+                Graphics_clearDisplay(&g_sContext);
+                app.screenChange = true;
+            }
+            break;
 
             case MENU_SCREEN:
 
-                drawMenuScreen(&g_sContext);
+                if (app.screenChange)
+                {
+                    drawMenuScreen(&g_sContext);
+                    app.screenChange = false;
+                }
                 if (buttons.BB1tapped)
                 {
-                    state = BUTTON_SCREEN;
+                    app.state = BUTTON_SCREEN;
+                    resetBLED(); //clear BLED for button screen
+                    Graphics_clearDisplay(&g_sContext);
+                    app.screenChange = true; //change on screen that must be reflected
+
                 }
                 if (buttons.BB2tapped)
                 {
-                    state = INSTRUCTIONS_SCREEN;
+                    app.state = INSTRUCTIONS_SCREEN;
+                    Graphics_clearDisplay(&g_sContext);
+                    app.screenChange = true; //change on screen that must be reflected
+
                 }
                 break;
             case BUTTON_SCREEN:
-                Graphics_clearDisplay(&g_sContext);
-                drawButtonScreen(&g_sContext);
-
+                if (app.screenChange)
+                {
+                    resetBLED(); //clear BLED for button screen
+                    drawButtonScreen(&g_sContext);
+                    app.screenChange = false;
+                }
                 if (buttons.LB2tapped)
                 {
-                    state = TIMER_SCREEN;
+                    app.state = TIMER_SCREEN;
                     //restart timer at 0 when screen starts
-                    timePassed = 0; //time since starting HWtimer (maybe start at -1 for final submission)
+                    app.timePassed = 0; //time since starting HWtimer (maybe start at -1 for final submission)
+                    Graphics_clearDisplay(&g_sContext);
+                    resetBLED(); //blank BLED for next screen
+                    app.screenChange = true; //change on screen that must be reflected
+
                 }
                 break;
 
             case TIMER_SCREEN:
-                Graphics_clearDisplay(&g_sContext);
-                drawTimerScreen(&g_sContext);
+                if (app.screenChange)
+                {
+                    drawTimerScreen(&g_sContext, &app);
+                    app.screenChange = false;
+                }
 
                 if (buttons.LB2tapped)
                 {
-                    state = UART_SCREEN;
+                    app.state = UART_SCREEN;
+                    Graphics_clearDisplay(&g_sContext);
+                    app.screenChange = true; //change on screen that must be reflected
+
                 }
                 break;
 
             case UART_SCREEN:
-                Graphics_clearDisplay(&g_sContext);
-                drawUartScreen(&g_sContext);
+                if (app.screenChange || uartModified)
+                {
+                    drawUartScreen(&g_sContext, &app);
+                    app.screenChange = false;
+                    uartModified = false;
+                }
+                if (buttons.LB2tapped)
+                {
+                    enteredChar = ' '; //reset uart char value
+                    app.state = JOYSTICK_SCREEN;
+                    Graphics_clearDisplay(&g_sContext);
+                    ADC14_clearInterruptFlag(ADC_INT1);
+                    ADC14_enableInterrupt(ADC_INT1);
+                    Interrupt_enableInterrupt(INT_ADC14);
+                    app.screenChange = true; //change on screen that must be reflected
+
+
+                }
                 break;
+            case JOYSTICK_SCREEN:
+                if (app.screenChange || joystickModified)
+                {
+                    drawJoystickScreen(&g_sContext);
+                    app.screenChange = false;
+                    joystickModified = false;
+                }
+                if (buttons.LB2tapped)
+                {
+                    app.state = COLOR_MIXER_SCREEN;
+                    //reset values on screen
+                    app.redVal = 0;
+                    app.greenVal = 0;
+                    app.blueVal = 0;
+                    app.cursorState = RED_CURSOR;
+
+                    Graphics_clearDisplay(&g_sContext);
+                    app.screenChange = true; //change on screen that must be reflected
+
+                }
+                break;
+            case COLOR_MIXER_SCREEN:
+                if (app.screenChange)
+                {
+                    drawColorMixerScreen(&g_sContext, &app);
+                    //start at cursor val red
+                    drawCursorLogic(&g_sContext, &app);
+                    app.screenChange = false;
+
+                }
+                //to select color
+                if (buttons.JSBtapped)
+                {
+                    moveCursorLogic(buttons, &app);
+                    drawCursorLogic(&g_sContext, &app);
+
+                }
+                //to change color values
+                if (buttons.BB1tapped || buttons.BB2tapped)
+                {
+                    colorValLogic(buttons, &app);
+                    drawColorMixerScreen(&g_sContext, &app);
+                    drawCursorLogic(&g_sContext, &app);
+                }
+                if (buttons.LB2tapped)
+                {
+                    app.state = BUTTON_SCREEN;
+                    Graphics_clearDisplay(&g_sContext);
+                    app.screenChange = true; //change on screen that must be reflected
+
+                }
+
+
+            break;
 
             case INSTRUCTIONS_SCREEN:
-                Graphics_clearDisplay(&g_sContext);
-                drawInstructionsScreen(&g_sContext);
+                if (app.screenChange)
+                {
+                    drawInstructionsScreen(&g_sContext);
+                    app.screenChange = false;
+                }
                 if (buttons.BB2tapped)
                 {
-                    state = MENU_SCREEN;
+                    app.state = MENU_SCREEN;
+                    Graphics_clearDisplay(&g_sContext);
+                    app.screenChange = true; //change on screen that must be reflected
+
                 }
+            break;
+
      default:
         break;
             }
-        if (buttons.LB1tapped) {
-            TurnOff_LL1();
-            TurnOff_BLR();
-            TurnOff_BLG();
-            TurnOff_BLB();
-            TurnOn_LL1();
-                }
-        if (buttons.BB1tapped)
+        if (app.state == BUTTON_SCREEN) //run button interrupt only on button screen, and stop BLED from getting confused between button and colormixer
         {
-            TurnOff_LL1();
-            TurnOff_BLR();
-            TurnOff_BLG();
-            TurnOff_BLB();
-            TurnOn_BLR();
+            if (buttons.LB1tapped) {
+                        TurnOff_LL1();
+                        TurnOff_BLR();
+                        TurnOff_BLG();
+                        TurnOff_BLB();
+                        TurnOn_LL1();
+
+                        //turn off all rgb colors
+                        Timer_A_setCompareValue(RED_TIMER, RED_CHANNEL, 0); //set to min red value using PWM not GPIO
+                        Timer_A_setCompareValue(GREEN_TIMER, GREEN_CHANNEL, 0); //set to min green value using PWM not GPIO
+                        Timer_A_setCompareValue(BLU_TIMER, BLU_CHANNEL, 0); //set to min blue value using PWM not GPIO
+
+                            }
+                    if (buttons.BB1tapped)
+                    {
+                        TurnOff_LL1();
+                        TurnOff_BLR();
+                        TurnOff_BLG();
+                        TurnOff_BLB();
+                        TurnOn_BLR();
+                        Timer_A_setCompareValue(RED_TIMER, RED_CHANNEL, PWM_PERIOD_CYCLES); //set to max red value using PWM not GPIO
+                        //set other rbg colors to 0
+                        Timer_A_setCompareValue(GREEN_TIMER, GREEN_CHANNEL, 0); //set to min green value using PWM not GPIO
+                        Timer_A_setCompareValue(BLU_TIMER, BLU_CHANNEL, 0); //set to min blue value using PWM not GPIO
+
+
+
+                    }
+                    if (buttons.BB2tapped)
+                    {
+                        TurnOff_LL1();
+                        TurnOff_BLR();
+                        TurnOff_BLG();
+                        TurnOff_BLB();
+                        TurnOn_BLG();
+                        Timer_A_setCompareValue(GREEN_TIMER, GREEN_CHANNEL, PWM_PERIOD_CYCLES); //set to max green value using PWM not GPIO
+                        //set other rbg colors to 0
+                        Timer_A_setCompareValue(RED_TIMER, RED_CHANNEL, 0); //set to min red value using PWM not GPIO
+                        Timer_A_setCompareValue(BLU_TIMER, BLU_CHANNEL, 0); //set to min blue value using PWM not GPIO
+
+
+
+                    }
+                    if (buttons.JSBtapped)
+                    {
+                        TurnOff_LL1();
+                        TurnOff_BLR();
+                        TurnOff_BLG();
+                        TurnOff_BLB();
+                        TurnOn_BLB();
+                        Timer_A_setCompareValue(BLU_TIMER, BLU_CHANNEL, PWM_PERIOD_CYCLES); //set to max blue value using PWM not GPIO
+                        //set other rbg colors to 0
+                        Timer_A_setCompareValue(RED_TIMER, RED_CHANNEL, 0); //set to min red value using PWM not GPIO
+                        Timer_A_setCompareValue(GREEN_TIMER, GREEN_CHANNEL, 0); //set to min green value using PWM not GPIO
+
+                    }
 
         }
-        if (buttons.BB2tapped)
-        {
-            TurnOff_LL1();
-            TurnOff_BLR();
-            TurnOff_BLG();
-            TurnOff_BLB();
-            TurnOn_BLG();
-
-        }
-        if (buttons.JSBtapped)
-        {
-            TurnOff_LL1();
-            TurnOff_BLR();
-            TurnOff_BLG();
-            TurnOff_BLB();
-            TurnOn_BLB();
-        }
-
 
 
 
@@ -177,10 +388,15 @@ int main(void)
 
         if (TimerExpiredFlag == true)
         {
-            timePassed++;
-            //reset expired flag
-            TimerExpiredFlag = false;
+            app.timePassed++;
 
+            if (app.state == TIMER_SCREEN)
+            {
+                updateTimerValue(&g_sContext, &app);
+
+            }
+
+            TimerExpiredFlag = false;
         }
 
 
@@ -198,7 +414,7 @@ void sleep()
     // Enters the Low Power Mode 0 - the processor is asleep and only responds to
     // interrupts
     PCM_gotoLPM0();
-    TurnOff_LLG();
+    TurnOff_LLG(); //running main
 }
 
 void main_loop(Graphics_Context *g_sContext_p)
@@ -223,6 +439,9 @@ void initialize()
     // add any other initializations here
     initTimer();
     initUart();
+    initJoystick();
+    initPWMPins();
+    initColorPWM();
 
 
 }
@@ -373,7 +592,7 @@ void initTimer()
 
     //start timer
     // since the timer is in one-shot mode, restart it to get periodic behavior
-    Timer32_setCount(TIMER32_1_BASE, ONE_SEC_COUNT);
+    Timer32_setCount(TIMER32_1_BASE, JOYSTICK_SEC_COUNT); //faster out of 2 timer count options
     Timer32_startTimer(TIMER32_1_BASE, false);
 
 }
@@ -386,28 +605,24 @@ void initUart()
     Interrupt_enableInterrupt(INT_EUSCIA0);
 }
 
-/**
- * Clears the entire screen to make room for the next screen in the FSM.
- *
- *
- * @return none
- */
-void eraseScreen(Graphics_Context *g_sContext_p)
+void initJoystick()
 {
-    Graphics_Rectangle R;
-    R.xMin = 0;
-    R.xMax = 128;
-    R.yMin = 0;
-    R.yMax = 128;
-    Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_BLACK);
-    Graphics_fillRectangle(g_sContext_p, &R);
-    Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_WHITE);
+    joystick = Joystick_construct();
+    ADC14_clearInterruptFlag(ADC_INT1);
+
 }
+
+
+void drawTitleScreen(Graphics_Context *g_sContext_p)
+{
+    Graphics_drawString(g_sContext_p, (int8_t*) "Project 3", -1, 15, 10, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "Ramaa Deshpande", -1, 15, 25, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "Spring 2026", -1, 15, 40, true);
+
+}
+
 void drawMenuScreen(Graphics_Context *g_sContext_p)
 {
-
-
-
     Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_WHITE);
     Graphics_drawString(g_sContext_p, (int8_t*) "Project 3", -1, 15, 10, true);
     Graphics_drawString(g_sContext_p, (int8_t*) "-----------", -1, 15, 25,
@@ -427,10 +642,14 @@ void drawButtonScreen(Graphics_Context *g_sContext_p)
                         true);
     Graphics_drawString(g_sContext_p, (int8_t*) "to toggle different", -1, 0, 40, true);
     Graphics_drawString(g_sContext_p, (int8_t*) "LEDs", -1, 0, 53, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "LB1: LL1", -1, 0, 65, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "BB1: BLR", -1, 0, 75, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "BB2: BLG", -1, 0, 85, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "JSB: BLB", -1, 0, 95, true);
 
 
 }
-void drawTimerScreen(Graphics_Context *g_sContext_p)
+void drawTimerScreen(Graphics_Context *g_sContext_p, Application *app)
 {
 
     Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_WHITE);
@@ -439,11 +658,28 @@ void drawTimerScreen(Graphics_Context *g_sContext_p)
                         //true);
 
     char timePassedStr[10];
-    sprintf(timePassedStr, "%d", timePassed);
+    sprintf(timePassedStr, "%d", app->timePassed);
 
     Graphics_drawString(g_sContext_p, (int8_t*) "Timer Count", -1, 0, 40, true);
     Graphics_drawString(g_sContext_p, (int8_t*) timePassedStr, -1, 75, 40, true);
 
+}
+void updateTimerValue(Graphics_Context *g_sContext_p, Application *app)
+{
+    Graphics_Rectangle R;
+    R.xMin = 75;
+    R.xMax = 127;
+    R.yMin = 40;
+    R.yMax = 50;
+
+    Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_BLACK);
+    Graphics_fillRectangle(g_sContext_p, &R);
+
+    Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_WHITE);
+
+    char timePassedStr[10];
+    sprintf(timePassedStr, "%d", app->timePassed);
+    Graphics_drawString(g_sContext_p, (int8_t*) timePassedStr, -1, 75, 40, true);
 }
 
 void drawUartScreen(Graphics_Context *g_sContext_p)
@@ -464,9 +700,269 @@ void drawUartScreen(Graphics_Context *g_sContext_p)
 
 
 }
-void drawInstructionsScreen(Graphics_Context *g_sContext_p)
+void drawJoystickScreen(Graphics_Context *g_sContext_p)
 {
-    Graphics_drawString(g_sContext_p, (int8_t*) "Instructions", -1, 0, 10, true);
+    char xStr[20];
+    sprintf(xStr, "%d", xCoordinate);
+    char yStr[20];
+    sprintf(yStr, "%d", yCoordinate);
+
+    Graphics_drawString(g_sContext_p, (int8_t*) "Project 3 - Joystick", -1, 0, 10, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "X Value:", -1, 0, 100, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) xStr, -1, 65, 100, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "Y Value:", -1, 0, 115, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) yStr, -1, 65, 115, true);
+
+}
+void drawColorMixerScreen(Graphics_Context *g_sContext_p, Application *app)
+{
+    char redStr[10];
+    sprintf(redStr, "%03d", app->redVal);
+    char greenStr[10];
+    sprintf(greenStr, "%03d", app->greenVal);
+    char blueStr[10];
+    sprintf(blueStr, "%03d", app->blueVal);
+
+    Graphics_drawString(g_sContext_p, (int8_t*) "Project 3 - Color", -1, 0, 10, true);
+    Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_RED);
+    Graphics_drawString(g_sContext_p, (int8_t*) "Red:", -1, 0, 85, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) redStr, -1, 25, 85, true);
+
+    Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_GREEN);
+    Graphics_drawString(g_sContext_p, (int8_t*) "Green:", -1, 0, 100, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) greenStr, -1, 38, 100, true);
+
+    Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_BLUE);
+    Graphics_drawString(g_sContext_p, (int8_t*) "Blue:", -1, 0, 115, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) blueStr, -1, 32, 115, true);
+
+
+
+
 
 }
 
+
+void drawInstructionsScreen(Graphics_Context *g_sContext_p)
+{
+
+    Graphics_drawString(g_sContext_p, (int8_t*) "Project 3", -1, 0, 10, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "Use LB2 to navigate", -1, 0, 20, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "through the game", -1, 0, 30, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "screens. Read the", -1, 0, 40, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "instructions on each", -1, 0, 50, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "screen to know what", -1, 0, 60, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "you need to do.", -1, 0, 70, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "Each interrupt should", -1, 0, 80, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "only work on that", -1, 0, 90, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "screen.", -1, 0, 100, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "Press BB2 to return.", -1, 0, 110, true);
+
+
+
+
+
+}
+void moveCursorLogic(buttons_t buttons, Application *app) //for color mixer screen
+{
+
+
+
+        if (app->cursorState == RED_CURSOR) //for red
+        {
+            app->cursorState = GREEN_CURSOR; //move to green option
+
+        }
+        else if (app->cursorState == GREEN_CURSOR)
+        {
+            app->cursorState = BLUE_CURSOR; //move to blue option
+        }
+        else if (app->cursorState == BLUE_CURSOR)
+        {
+            app->cursorState = RED_CURSOR; //wrap back to red
+        }
+
+}
+void drawCursorLogic(Graphics_Context *g_sContext_p, Application *app)
+{
+    if (app->cursorState == RED_CURSOR)
+        {
+        //coming from blue, erase blue
+        Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_BLACK);
+                    Graphics_drawString(g_sContext_p, (int8_t*) "<", -1, 60, 115, true);
+        Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_RED);
+            Graphics_drawString(g_sContext_p, (int8_t*) "<", -1, 60, 85, true);
+        }
+        else if (app->cursorState == GREEN_CURSOR)
+        {
+            //coming from red, erase red
+            Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_BLACK);
+                        Graphics_drawString(g_sContext_p, (int8_t*) "<", -1, 60, 85, true);
+            Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_GREEN);
+            Graphics_drawString(g_sContext_p, (int8_t*) "<", -1, 60, 100, true);
+        }
+        else if (app->cursorState == BLUE_CURSOR)
+        {
+            //coming from green, erase green
+            Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_BLACK);
+                        Graphics_drawString(g_sContext_p, (int8_t*) "<", -1, 60, 100, true);
+            Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_BLUE);
+            Graphics_drawString(g_sContext_p, (int8_t*) "<", -1, 60, 115, true);
+        }
+    //reset to white
+    Graphics_setForegroundColor(g_sContext_p, GRAPHICS_COLOR_WHITE);
+
+}
+
+void colorValLogic(buttons_t buttons, Application *app)
+{
+    if (buttons.BB1tapped)
+    {
+        if (app->cursorState == RED_CURSOR && app->redVal <= 238)
+            {
+                app->redVal += 17;
+                app->redDutyCycleVal = (app->redVal * PWM_PERIOD_CYCLES) / 255;
+                //use updated duty cycle
+                Timer_A_setCompareValue(RED_TIMER, RED_CHANNEL, app->redDutyCycleVal); //from timer_a.h
+
+            }
+            else if (app->cursorState == GREEN_CURSOR && app->greenVal <= 238)
+            {
+                app->greenVal += 17;
+                app->greenDutyCycleVal = (app->greenVal * PWM_PERIOD_CYCLES) / 255;
+                //use updated duty cycle
+                Timer_A_setCompareValue(GREEN_TIMER, GREEN_CHANNEL, app->greenDutyCycleVal); //from timer_a.h
+
+
+            }
+            else if (app->cursorState == BLUE_CURSOR && app->blueVal <= 238)
+            {
+                app->blueVal += 17;
+                app->blueDutyCycleVal = (app->blueVal * PWM_PERIOD_CYCLES) / 255;
+                //use updated duty cycle
+                Timer_A_setCompareValue(BLU_TIMER, BLU_CHANNEL, app->blueDutyCycleVal); //from timer_a.h
+
+            }
+    }
+    else if (buttons.BB2tapped)
+    {
+        if (app->cursorState == RED_CURSOR && app->redVal >= 17)
+            {
+                app->redVal -= 17;
+                app->redDutyCycleVal = (app->redVal * PWM_PERIOD_CYCLES) / 255;
+                //use updated duty cycle
+                Timer_A_setCompareValue(RED_TIMER, RED_CHANNEL, app->redDutyCycleVal); //from timer_a.h
+            }
+            else if (app->cursorState == GREEN_CURSOR && app->greenVal >= 17)
+            {
+                app->greenVal -= 17;
+                app->greenDutyCycleVal = (app->greenVal * PWM_PERIOD_CYCLES) / 255;
+                //use updated duty cycle
+                Timer_A_setCompareValue(GREEN_TIMER, GREEN_CHANNEL, app->greenDutyCycleVal); //from timer_a.h
+            }
+            else if (app->cursorState == BLUE_CURSOR && app->blueVal >= 17)
+            {
+                app->blueVal -= 17;
+                app->blueDutyCycleVal = (app->blueVal * PWM_PERIOD_CYCLES) / 255;
+                //use updated duty cycle
+                Timer_A_setCompareValue(BLU_TIMER, BLU_CHANNEL, app->blueDutyCycleVal); //from timer_a.h
+            }
+
+    }
+}
+
+
+void initColorPWM()
+{
+    Timer_A_PWMConfig pwmConfig_red;
+    pwmConfig_red.clockSource =
+        TIMER_A_CLOCKSOURCE_SMCLK;  // The source clock is the system clock (3MHz)
+    pwmConfig_red.clockSourceDivider = TIMER_A_CLOCKSOURCE_DIVIDER_24;
+    pwmConfig_red.compareOutputMode =
+        TIMER_A_OUTPUTMODE_RESET_SET;  // The OC mode. We choose this such that we
+                                       // can achieve the waveform we are
+                                       // interested in.
+    pwmConfig_red.compareRegister =
+        RED_CHANNEL;  // The output register used for OC operation. The programmer
+                      // does not choose this.
+    pwmConfig_red.timerPeriod =
+        PWM_PERIOD_CYCLES;  // The # of counter cycles in one PWM round (period of
+                            // PWM in terms of counter cycle)
+    pwmConfig_red.dutyCycle =
+        0;  // The OC value. This is the value that when the
+                             // counter hits it, something happens to the waveform
+
+
+    Timer_A_PWMConfig pwmConfig_blu;
+    pwmConfig_blu.clockSource =
+        TIMER_A_CLOCKSOURCE_SMCLK;  // The source clock is the system clock (3MHz)
+    pwmConfig_blu.clockSourceDivider = TIMER_A_CLOCKSOURCE_DIVIDER_24;
+    pwmConfig_blu.compareOutputMode =
+            TIMER_A_OUTPUTMODE_RESET_SET;  // The OC mode. We choose this such that we
+                                       // can achieve the waveform we are
+                                       // interested in.
+    pwmConfig_blu.compareRegister =
+        BLU_CHANNEL;  // The output register used for OC operation. The programmer
+                      // does not choose this.
+    pwmConfig_blu.timerPeriod =
+        PWM_PERIOD_CYCLES;  // The # of counter cycles in one PWM round (period of
+                            // PWM in terms of counter cycle)
+    pwmConfig_blu.dutyCycle =
+        0;  // The OC value. This is the value that when the
+                             // counter hits it, something happens to the waveform
+
+
+    Timer_A_PWMConfig pwmConfig_green;
+    pwmConfig_green.clockSource =
+        TIMER_A_CLOCKSOURCE_SMCLK;  // The source clock is the system clock (3MHz)
+    pwmConfig_green.clockSourceDivider = TIMER_A_CLOCKSOURCE_DIVIDER_24;
+    pwmConfig_green.compareOutputMode =
+            TIMER_A_OUTPUTMODE_RESET_SET;  // The OC mode. We choose this such that we
+                                       // can achieve the waveform we are
+                                       // interested in.
+    pwmConfig_green.compareRegister =
+        GREEN_CHANNEL;  // The output register used for OC operation. The programmer
+                      // does not choose this.
+    pwmConfig_green.timerPeriod =
+        PWM_PERIOD_CYCLES;  // The # of counter cycles in one PWM round (period of
+                            // PWM in terms of counter cycle)
+    pwmConfig_green.dutyCycle =
+        0;  // The OC value. This is the value that when the
+                             // counter hits it, something happens to the waveform
+
+    //this part must be called after initPWMPins, so initColorPWM must be called after
+    // The below line starts generating the pulse
+    Timer_A_generatePWM(BLU_TIMER, &pwmConfig_blu);
+    // The below line starts generating the pulse
+    Timer_A_generatePWM(RED_TIMER, &pwmConfig_red);
+    // The below line starts generating the pulse
+    Timer_A_generatePWM(GREEN_TIMER, &pwmConfig_green);
+}
+
+void initPWMPins() {
+  // For the Blue LED, we first configure it as a GPIO and turn it off
+  // Then, we configure it to work as output channel of a timer
+  // The blue LED on booster is wired to Port 5, Pin 6, we cannot change this as
+  // the programmer BLUE LED
+  GPIO_setAsOutputPin(GPIO_PORT_P5, GPIO_PIN6);
+  GPIO_setOutputLowOnPin(GPIO_PORT_P5, GPIO_PIN6);
+  GPIO_setAsPeripheralModuleFunctionOutputPin(GPIO_PORT_P5, GPIO_PIN6,
+                                              GPIO_PRIMARY_MODULE_FUNCTION);
+  //red led
+  GPIO_setAsOutputPin(GPIO_PORT_P2, GPIO_PIN6);
+  GPIO_setOutputLowOnPin(GPIO_PORT_P2, GPIO_PIN6);
+  GPIO_setAsPeripheralModuleFunctionOutputPin(GPIO_PORT_P2, GPIO_PIN6,
+                                              GPIO_PRIMARY_MODULE_FUNCTION);
+  //green led
+  GPIO_setAsOutputPin(GPIO_PORT_P2, GPIO_PIN4);
+  GPIO_setOutputLowOnPin(GPIO_PORT_P2, GPIO_PIN4);
+  GPIO_setAsPeripheralModuleFunctionOutputPin(GPIO_PORT_P2, GPIO_PIN4,
+                                              GPIO_PRIMARY_MODULE_FUNCTION);
+}
+
+void resetBLED()
+{
+    Timer_A_setCompareValue(RED_TIMER, RED_CHANNEL, 0);
+    Timer_A_setCompareValue(GREEN_TIMER, GREEN_CHANNEL, 0);
+    Timer_A_setCompareValue(BLU_TIMER, BLU_CHANNEL, 0);
+}

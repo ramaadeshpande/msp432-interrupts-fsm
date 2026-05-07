@@ -63,6 +63,9 @@ proj3_main.obj: ../HAL/LED.h
 proj3_main.obj: ../HAL/Timer.h
 proj3_main.obj: C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/UART.h
 proj3_main.obj: C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/HAL.h
+proj3_main.obj: C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/Application.h
+proj3_main.obj: C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/HAL.h
+proj3_main.obj: C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/Joystick.h
 
 ../proj3_main.c: 
 C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/LcdDriver/Crystalfontz128x128_ST7735.h: 
@@ -127,3 +130,6 @@ C:/ccs/tools/compiler/ti-cgt-arm_20.2.0.LTS/include/stdarg.h:
 ../HAL/Timer.h: 
 C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/UART.h: 
 C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/HAL.h: 
+C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/Application.h: 
+C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/HAL.h: 
+C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/Joystick.h: 

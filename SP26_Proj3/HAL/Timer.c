@@ -13,6 +13,7 @@
 static volatile uint64_t hwTimerRollovers;
 // A boolean variable that is true when Timer32 is expired
 volatile bool TimerExpiredFlag = false;
+static volatile int numTicks = 0;
 
 /**
  * The ISR used to increment the total number of rollovers which have passed.
@@ -120,6 +121,7 @@ SWTimer SWTimer_construct(uint64_t waitTime_ms) {
 void SWTimer_start(SWTimer* timer_p) {
     timer_p->startCounter = Timer32_getValue(TIMER32_0_BASE);
     timer_p->startRollovers = hwTimerRollovers;
+
 }
 
 /**
@@ -162,9 +164,19 @@ void startHWTimer(uint32_t waitTime_ms)
 
 void T32_INT2_IRQHandler()
 {
+    //retrigger
+    ADC14_toggleConversionTrigger();
+
+    //only count each second after 10 ticks
+    numTicks++;
     //if timer is expired, come here for interrupt
     // We use this global variable to communicate with the main
-    TimerExpiredFlag = true;
+    //10 ticks makes 1 second
+    if (numTicks == 10)
+    {
+        TimerExpiredFlag = true;
+        numTicks = 0;
+    }
 
     // We tell the Timer32 to remove the interrupt as we already handled it.
     Timer32_clearInterruptFlag(TIMER32_1_BASE);

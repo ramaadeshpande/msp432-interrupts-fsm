@@ -54,7 +54,6 @@ HAL/HAL.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4
 HAL/HAL.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/wdt_a.h
 HAL/HAL.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/sysctl.h
 HAL/HAL.obj: C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/flash.h
-HAL/HAL.obj: C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/Button.h
 
 ../HAL/HAL.c: 
 C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/HAL.h: 
@@ -110,4 +109,3 @@ C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/wdt_a.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/sysctl.h: 
 C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/flash.h: 
-C:/ECE/2564/sp26-proj3-ramaadeshpande/SP26_Proj3/HAL/Button.h: 
