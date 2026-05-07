@@ -859,7 +859,7 @@ void drawInstructionsScreen(Graphics_Context *g_sContext_p)
 }
 /**
  * Controls the cursor for Color Mixer Screen.
- * Extra Credit: Implements joystick up/down to select a color.
+ * Extra Credit (from Piazza): Implements joystick up/down to select a color.
  */
 void moveCursorDownLogic(buttons_t buttons, Application *app) //for color mixer screen
 {
@@ -881,7 +881,7 @@ void moveCursorDownLogic(buttons_t buttons, Application *app) //for color mixer 
 }
 /**
  * Controls the cursor for Color Mixer Screen when joystick is pressed up.
- * Extra Credit: Implements joystick up/down to select a color.
+ * Extra Credit (from Piazza): Implements joystick up/down to select a color.
  */
 void moveCursorUpLogic(buttons_t buttons, Application *app) //for color mixer screen
 {
