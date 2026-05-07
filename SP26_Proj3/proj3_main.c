@@ -747,15 +747,12 @@ void drawInstructionsScreen(Graphics_Context *g_sContext_p)
 {
 
     Graphics_drawString(g_sContext_p, (int8_t*) "Project 3", -1, 0, 10, true);
-    Graphics_drawString(g_sContext_p, (int8_t*) "Use LB2 to navigate", -1, 0, 20, true);
-    Graphics_drawString(g_sContext_p, (int8_t*) "through the game", -1, 0, 30, true);
-    Graphics_drawString(g_sContext_p, (int8_t*) "screens. Read the", -1, 0, 40, true);
-    Graphics_drawString(g_sContext_p, (int8_t*) "instructions on each", -1, 0, 50, true);
-    Graphics_drawString(g_sContext_p, (int8_t*) "screen to know what", -1, 0, 60, true);
-    Graphics_drawString(g_sContext_p, (int8_t*) "you need to do.", -1, 0, 70, true);
-    Graphics_drawString(g_sContext_p, (int8_t*) "Each interrupt should", -1, 0, 80, true);
-    Graphics_drawString(g_sContext_p, (int8_t*) "only work on that", -1, 0, 90, true);
-    Graphics_drawString(g_sContext_p, (int8_t*) "screen.", -1, 0, 100, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "Read the instructions", -1, 0, 20, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "on each screen to", -1, 0, 30, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "play the game.", -1, 0, 40, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "Press LB2 to move", -1, 0, 50, true);
+    Graphics_drawString(g_sContext_p, (int8_t*) "to the next screen.", -1, 0, 60, true);
+
     Graphics_drawString(g_sContext_p, (int8_t*) "Press BB2 to return.", -1, 0, 110, true);
 
 
