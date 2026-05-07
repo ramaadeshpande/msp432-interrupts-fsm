@@ -98,6 +98,7 @@ void initPWMPins();
 void initBuzzerPWMPins();
 void resetBLED();
 void playBuzzer(Application *app);
+void printTerminalInstructions(UART *uart_p);
 
 bool getJoystickModified();
 void setJoystickModifiedFalse();
@@ -160,6 +161,9 @@ int main(void)
     Application app = Application_construct();
     //contruct joystick for traversing through menu/color mixer
     Joystick joystick = Joystick_construct();
+    //construct uart for printing to terminal
+    UART uart = UART_construct(USB_UART_INSTANCE, USB_UART_PORT, USB_UART_PINS);
+
 
     /* Graphics context. Works in the same as it did in the previous projects.
      You may choose to make a HAL struct and store the Graphics context in there
@@ -226,7 +230,7 @@ int main(void)
                 app.timePassed = 0; //time since starting HWtimer (maybe start at -1 for final submission)
                 Graphics_clearDisplay(&g_sContext);
                 resetBLED(); //blank BLED for next screen
-                TurnOff_LL1(); //turn of LL! along with BLED
+                TurnOff_LL1(); //turn off LL! along with BLED
                 app.screenChange = true; //change on screen that must be reflected
 
             }
@@ -243,7 +247,9 @@ int main(void)
             {
                 playBuzzer(&app);
                 app.state = UART_SCREEN;
+                printTerminalInstructions(&uart);
                 Graphics_clearDisplay(&g_sContext);
+
                 app.screenChange = true; //change on screen that must be reflected
 
             }
@@ -1147,4 +1153,24 @@ void playBuzzer(Application *app)
     initBuzzerPWM();
     SWTimer_start(&app->buzzerTimer);
     app->checkBuzzer = true; //set to expired after playing
+}
+/**
+ * Extra Credit (from Piazza): Prints the proper message to the MobaXterm terminal while displaying
+ * the menu screen.
+ *
+ */
+void printTerminalInstructions(UART *uart_p)
+{
+    //print to terminal
+    char str[] =
+            "\r\nType any character in the terminal to see it on the LCD";
+    int i = 0;
+    for (i = 0; str[i] != '\0'; i++)
+    {
+        while (!UART_canSend(uart_p))
+        {
+            //do nothing until UART can send
+        }
+        UART_sendChar(uart_p, str[i]);
+    }
 }
