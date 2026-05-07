@@ -163,7 +163,7 @@ void startHWTimer(uint32_t waitTime_ms)
 }
 // This is also an ISR, but we picked our own name.
 // Since we picked the name, we have to register this function to become an official ISR
-void TimerExpired()
+void HWTimerISR()
 {
     //retrigger
     ADC14_toggleConversionTrigger();

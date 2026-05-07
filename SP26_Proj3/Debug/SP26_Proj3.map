@@ -1,35 +1,35 @@
 ******************************************************************************
                   TI ARM Linker PC v20.2.0                     
 ******************************************************************************
->> Linked Thu May  7 08:48:50 2026
+>> Linked Thu May  7 13:30:40 2026
 
 OUTPUT FILE NAME:   <SP26_Proj3.out>
-ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00005491
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 000057cd
 
 
 MEMORY CONFIGURATION
 
          name            origin    length      used     unused   attr    fill
 ----------------------  --------  ---------  --------  --------  ----  --------
-  MAIN                  00000000   00040000  00007f34  000380cc  R  X
+  MAIN                  00000000   00040000  00008284  00037d7c  R  X
   INFO                  00200000   00004000  00000000  00004000  R  X
-  SRAM_CODE             01000000   00010000  000007c3  0000f83d  RW X
-  SRAM_DATA             20000000   00010000  000007c3  0000f83d  RW  
+  SRAM_CODE             01000000   00010000  00000783  0000f87d  RW X
+  SRAM_DATA             20000000   00010000  00000783  0000f87d  RW  
 
 
 SEGMENT ALLOCATION MAP
 
 run origin  load origin   length   init length attrs members
 ----------  ----------- ---------- ----------- ----- -------
-00000000    00000000    00007f38   00007f38    r-x
+00000000    00000000    00008288   00008288    r-x
   00000000    00000000    000000e4   000000e4    r-- .intvecs
-  000000e4    000000e4    00005dc8   00005dc8    r-x .text
-  00005eac    00005eac    00002030   00002030    r-- .const
-  00007ee0    00007ee0    00000058   00000058    r-- .cinit
-20000000    20000000    000005c4   00000000    rw-
+  000000e4    000000e4    00006118   00006118    r-x .text
+  000061fc    000061fc    00002030   00002030    r-- .const
+  00008230    00008230    00000058   00000058    r-- .cinit
+20000000    20000000    00000584   00000000    rw-
   20000000    20000000    000000e8   00000000    rw- .vtable
-  200000e8    200000e8    000004a7   00000000    rw- .bss
-  20000590    20000590    00000034   00000000    rw- .data
+  200000e8    200000e8    00000467   00000000    rw- .bss
+  20000550    20000550    00000034   00000000    rw- .data
 2000fe00    2000fe00    00000200   00000000    rw-
   2000fe00    2000fe00    00000200   00000000    rw- .stack
 
@@ -42,265 +42,268 @@ section   page    origin      length       input sections
 .intvecs   0    00000000    000000e4     
                   00000000    000000e4     startup_msp432p401r_ccs.obj (.intvecs:retain)
 
-.text      0    000000e4    00005dc8     
+.text      0    000000e4    00006118     
                   000000e4    00000a4e     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:__TI_printfi)
                   00000b32    0000047e     grlib.a : string.obj (.text:Graphics_drawString)
-                  00000fb0    000003f8     proj3_main.obj (.text:main)
-                  000013a8    00000390     grlib.a : image.obj (.text:Graphics_drawImage)
-                  00001738    00000270     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_a)
-                  000019a8    000001d8     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_PixelDrawMultiple)
-                  00001b80    000001d0     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_g)
-                  00001d50    000001b6                                   : fd_add_t2.asm.obj (.text)
-                  00001f06    00000002     startup_msp432p401r_ccs.obj (.text:Default_Handler)
-                  00001f08    0000019c     msp432p4xx_driverlib.lib : cs.o (.text:CS_setDCOFrequency)
-                  000020a4    00000190     proj3_main.obj (.text:colorValLogic)
-                  00002234    00000160     msp432p4xx_driverlib.lib : adc14.o (.text:_getIndexForMemRegister)
-                  00002394    00000144                              : timer_a.o (.text:privateTimer_AProcessClockSourceDivider)
-                  000024d8    0000013c     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_e)
-                  00002614    00000136                                   : fd_div_t2.asm.obj (.text)
-                  0000274a    00000002                                   : div0.asm.obj (.text)
-                  0000274c    00000135     proj3_main.obj (.text:drawButtonScreen)
-                  00002881    00000003     --HOLE-- [fill = 0]
-                  00002884    00000134     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_SetDrawFrame)
-                  000029b8    00000130     msp432p4xx_driverlib.lib : cs.o (.text:CS_initClockSignal)
-                  00002ae8    0000012c     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_Init)
-                  00002c14    00000125     proj3_main.obj (.text:drawInstructionsScreen)
-                  00002d39    00000003     --HOLE-- [fill = 0]
-                  00002d3c    00000124     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:fcvt)
-                  00002e60    0000011c     msp432p4xx_driverlib.lib : uart.o (.text:UART_initModule)
-                  00002f7c    0000011a     proj3_main.obj (.text:drawColorMixerScreen)
-                  00003096    00000112     grlib.a : rectangle.obj (.text:Graphics_fillRectangle)
-                  000031a8    00000110     rtsv7M4_T_le_v4SPD16_eabi.lib : s_scalbn.c.obj (.text:scalbn)
-                  000032b8    000000fc                                   : fd_mul_t2.asm.obj (.text)
-                  000033b4    000000f2     proj3_main.obj (.text:drawCursorLogic)
-                  000034a6    00000002     --HOLE-- [fill = 0]
-                  000034a8    000000c9     proj3_main.obj (.text:drawJoystickScreen)
-                  00003571    00000003     --HOLE-- [fill = 0]
-                  00003574    000000b4     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_configureConversionMemory)
-                  00003628    000000b4                              : adc14.o (.text:ADC14_configureMultiSequenceMode)
-                  000036dc    000000b1     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_ltostr)
-                  0000378d    00000001     --HOLE-- [fill = 0]
-                  0000378e    000000b0     msp432p4xx_driverlib.lib : spi.o (.text:SPI_initMaster)
-                  0000383e    00000002     --HOLE-- [fill = 0]
-                  00003840    0000009e     proj3_main.obj (.text:drawMenuScreen)
-                  000038de    0000009c     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_RectFill)
-                  0000397a    0000009c     grlib.a : line.obj (.text:Graphics_drawLineH)
-                  00003a16    0000009c     rtsv7M4_T_le_v4SPD16_eabi.lib : memcpy_t2.asm.obj (.text)
-                  00003ab2    00000096                                   : ull_div_t2.asm.obj (.text)
-                  00003b48    00000094     msp432p4xx_driverlib.lib : sysctl_a.o (.text:SysCtl_A_getTLVInfo)
-                  00003bdc    00000090     proj3_main.obj (.text:drawTimerScreen)
-                  00003c6c    0000008c     Timer.obj (.text:InitSystemTiming)
-                  00003cf8    00000088     msp432p4xx_driverlib.lib : cs.o (.text:CS_tuneDCOFrequency)
-                  00003d80    00000088                              : gpio.o (.text:GPIO_setAsPeripheralModuleFunctionInputPin)
-                  00003e08    00000088                              : gpio.o (.text:GPIO_setAsPeripheralModuleFunctionOutputPin)
-                  00003e90    00000086     rtsv7M4_T_le_v4SPD16_eabi.lib : fd_cmp_t2.asm.obj (.text:__aeabi_cdcmple)
-                  00003f16    00000086                                   : fd_cmp_t2.asm.obj (.text:__aeabi_cdrcmple)
-                  00003f9c    00000080     msp432p4xx_driverlib.lib : interrupt.o (.text:Interrupt_enableInterrupt)
-                  0000401c    00000080     UART.obj (.text:UART_SetBaud_Enable)
-                  0000409c    00000080     proj3_main.obj (.text:drawTitleScreen)
-                  0000411c    00000080     proj3_main.obj (.text:initColorPWM)
-                  0000419c    0000007c     proj3_main.obj (.text:drawUartScreen)
-                  00004218    0000007a     rtsv7M4_T_le_v4SPD16_eabi.lib : memset_t2.asm.obj (.text)
-                  00004292    00000002     --HOLE-- [fill = 0]
-                  00004294    00000078     system_msp432p401r.obj (.text:SystemInit)
-                  0000430c    00000074     msp432p4xx_driverlib.lib : timer_a.o (.text:Timer_A_generatePWM)
-                  00004380    0000006e     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_mcpy)
-                  000043ee    00000002     --HOLE-- [fill = 0]
-                  000043f0    0000006c     grlib.a : image.obj (.text:Graphics_convertPalette)
-                  0000445c    00000068     proj3_main.obj (.text:Application_construct)
-                  000044c4    00000068     msp432p4xx_driverlib.lib : timer32.o (.text:Timer32_initModule)
-                  0000452c    00000068     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
-                  00004594    00000067     proj3_main.obj (.text:updateTimerValue)
-                  000045fb    00000001     --HOLE-- [fill = 0]
-                  000045fc    00000064     Button.obj (.text:BB1tapped)
-                  00004660    00000064     Button.obj (.text:BB2tapped)
-                  000046c4    00000064     Button.obj (.text:JSBtapped)
-                  00004728    00000064     Button.obj (.text:LB1tapped)
-                  0000478c    00000064     Button.obj (.text:LB2tapped)
-                  000047f0    00000064     rtsv7M4_T_le_v4SPD16_eabi.lib : s_frexp.c.obj (.text:frexp)
-                  00004854    00000060     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_LineDrawH)
-                  000048b4    00000060     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_LineDrawV)
-                  00004914    0000005c     msp432p4xx_driverlib.lib : interrupt.o (.text:Interrupt_registerInterrupt)
-                  00004970    00000058                              : gpio.o (.text:GPIO_setAsInputPinWithPullUpResistor)
-                  000049c8    00000058     Timer.obj (.text:SWTimer_elapsedCycles)
-                  00004a20    00000058     LED.obj (.text:initLEDs)
-                  00004a78    00000056     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_f)
-                  00004ace    00000002     --HOLE-- [fill = 0]
-                  00004ad0    00000054     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_initModule)
-                  00004b24    00000054     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_SetOrientation)
-                  00004b78    00000054     Timer.obj (.text:SWTimer_construct)
-                  00004bcc    00000054     rtsv7M4_T_le_v4SPD16_eabi.lib : _ltoa.c.obj (.text:__TI_ltoa)
-                  00004c20    00000052     grlib.a : context.obj (.text:Graphics_initContext)
-                  00004c72    00000052     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_ecpy)
-                  00004cc4    00000052     proj3_main.obj (.text:initPWMPins)
-                  00004d16    00000002     --HOLE-- [fill = 0]
-                  00004d18    00000050     Button.obj (.text:initButtons)
-                  00004d68    0000004c     rtsv7M4_T_le_v4SPD16_eabi.lib : atoi.c.obj (.text:atoi)
-                  00004db4    00000048     Joystick.obj (.text:ADC14_IRQHandler)
-                  00004dfc    00000048     msp432p4xx_driverlib.lib : flash.o (.text:FlashCtl_setWaitState)
-                  00004e44    00000048     UART.obj (.text:UART_construct)
-                  00004e8c    00000048     proj3_main.obj (.text:initGraphics)
-                  00004ed4    00000048     proj3_main.obj (.text:initTimer)
-                  00004f1c    00000048     rtsv7M4_T_le_v4SPD16_eabi.lib : fd_toi_t2.asm.obj (.text)
-                  00004f64    00000046     grlib.a : display.obj (.text:Graphics_drawMultiplePixelsOnDisplay)
-                  00004faa    00000002     --HOLE-- [fill = 0]
-                  00004fac    00000044     rtsv7M4_T_le_v4SPD16_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
-                  00004ff0    00000044     proj3_main.obj (.text:moveCursorLogic)
-                  00005034    00000040     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_PixelDraw)
-                  00005074    00000040     msp432p4xx_driverlib.lib : gpio.o (.text:GPIO_setAsOutputPin)
-                  000050b4    00000040     grlib.a : string.obj (.text:Graphics_getNumberOfLeadingZeros)
-                  000050f4    00000040     HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_SpiInit)
-                  00005134    00000040     msp432p4xx_driverlib.lib : spi.o (.text:is_A_Module)
-                  00005174    00000040     rtsv7M4_T_le_v4SPD16_eabi.lib : sprintf.c.obj (.text:sprintf)
-                  000051b4    0000003e                                   : _printfi.c.obj (.text:_fcpy)
-                  000051f2    00000002     --HOLE-- [fill = 0]
-                  000051f4    0000003c     msp432p4xx_driverlib.lib : gpio.o (.text:GPIO_interruptEdgeSelect)
-                  00005230    0000003c     Button.obj (.text:PORT1_IRQHandler)
-                  0000526c    0000003a     Button.obj (.text:updateButtons)
-                  000052a6    00000002     --HOLE-- [fill = 0]
-                  000052a8    00000038     HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_writeCommand)
-                  000052e0    00000038     msp432p4xx_driverlib.lib : timer32.o (.text:Timer32_startTimer)
-                  00005318    00000038     Timer.obj (.text:TimerExpired)
-                  00005350    00000038     proj3_main.obj (.text:initUart)
-                  00005388    00000036     grlib.a : display.obj (.text:Graphics_drawHorizontalLineOnDisplay)
-                  000053be    00000002     --HOLE-- [fill = 0]
-                  000053c0    00000034     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_enableSampleTimer)
-                  000053f4    00000034                              : cs.o (.text:CS_setDCOCenteredFrequency)
-                  00005428    00000034     UART.obj (.text:EUSCIA0_IRQHandler)
-                  0000545c    00000034     msp432p4xx_driverlib.lib : timer32.o (.text:Timer32_setCount)
-                  00005490    00000034     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
-                  000054c4    00000030     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_clearInterruptFlag)
-                  000054f4    00000030                              : adc14.o (.text:ADC14_enableInterrupt)
-                  00005524    00000030     HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_PortInit)
-                  00005554    00000030     msp432p4xx_driverlib.lib : uart.o (.text:UART_enableInterrupt)
-                  00005584    00000030                              : uart.o (.text:UART_receiveData)
-                  000055b4    00000030     proj3_main.obj (.text:initBuzzerPWM)
-                  000055e4    00000030     Joystick.obj (.text:initJoyStick)
-                  00005614    0000002e     rtsv7M4_T_le_v4SPD16_eabi.lib : i_tofd_t2.asm.obj (.text)
-                  00005642    00000002     --HOLE-- [fill = 0]
-                  00005644    0000002c     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_getInterruptStatus)
-                  00005670    0000002c                              : adc14.o (.text:ADC14_toggleConversionTrigger)
-                  0000569c    0000002c     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_ClearScreen)
-                  000056c8    0000002c     grlib.a : display.obj (.text:Graphics_drawPixelOnDisplay)
-                  000056f4    0000002c     HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_writeData)
-                  00005720    0000002c     proj3_main.obj (.text:initialize)
-                  0000574c    0000002c     proj3_main.obj (.text:resetBLED)
-                  00005778    0000002a     Timer.obj (.text:SWTimer_expired)
-                  000057a2    0000002a     Button.obj (.text:initButton)
-                  000057cc    00000028     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_enableConversion)
-                  000057f4    00000028                              : adc14.o (.text:ADC14_getResult)
-                  0000581c    00000028     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_ColorTranslate)
-                  00005844    00000028     msp432p4xx_driverlib.lib : gpio.o (.text:GPIO_clearInterruptFlag)
-                  0000586c    00000028                              : gpio.o (.text:GPIO_enableInterrupt)
-                  00005894    00000028                              : gpio.o (.text:GPIO_setOutputHighOnPin)
-                  000058bc    00000028                              : gpio.o (.text:GPIO_setOutputLowOnPin)
-                  000058e4    00000028                              : pcm.o (.text:PCM_gotoLPM0)
-                  0000590c    00000028     Timer.obj (.text:T32_INT1_IRQHandler)
-                  00005934    00000028     msp432p4xx_driverlib.lib : timer_a.o (.text:Timer_A_setCompareValue)
-                  0000595c    00000026     Joystick.obj (.text:initADC)
-                  00005982    00000002     --HOLE-- [fill = 0]
-                  00005984    00000024     msp432p4xx_driverlib.lib : gpio.o (.text:GPIO_getInterruptStatus)
-                  000059a8    00000024     Timer.obj (.text:SWTimer_start)
-                  000059cc    00000024     msp432p4xx_driverlib.lib : wdt_a.o (.text:WDT_A_holdTimer)
-                  000059f0    00000020     Button.obj (.text:PORT3_IRQHandler)
-                  00005a10    00000020     Button.obj (.text:PORT4_IRQHandler)
-                  00005a30    00000020     Button.obj (.text:PORT5_IRQHandler)
-                  00005a50    0000001e     grlib.a : display.obj (.text:Graphics_fillRectangleOnDisplay)
-                  00005a6e    0000001e     proj3_main.obj (.text:initBuzzerPWMPins)
-                  00005a8c    0000001e     proj3_main.obj (.text:playBuzzer)
-                  00005aaa    0000001c     Joystick.obj (.text:Joystick_construct)
-                  00005ac6    0000001c     msp432p4xx_driverlib.lib : spi.o (.text:SPI_enableModule)
-                  00005ae2    0000001c     rtsv7M4_T_le_v4SPD16_eabi.lib : memccpy.c.obj (.text:memccpy)
-                  00005afe    0000001a     grlib.a : display.obj (.text:Graphics_clearDisplayOnDisplay)
-                  00005b18    0000001a             : context.obj (.text:Graphics_setBackgroundColor)
-                  00005b32    0000001a             : context.obj (.text:Graphics_setFont)
-                  00005b4c    0000001a     rtsv7M4_T_le_v4SPD16_eabi.lib : s_copysign.c.obj (.text:copysign)
-                  00005b66    00000018     msp432p4xx_driverlib.lib : uart.o (.text:UART_getInterruptStatus)
-                  00005b7e    00000018     rtsv7M4_T_le_v4SPD16_eabi.lib : sprintf.c.obj (.text:_outs)
-                  00005b96    00000002     --HOLE-- [fill = 0]
-                  00005b98    00000018     proj3_main.obj (.text:initJoystick)
-                  00005bb0    00000018     rtsv7M4_T_le_v4SPD16_eabi.lib : ll_mul_t2.asm.obj (.text)
-                  00005bc8    00000016     msp432p4xx_driverlib.lib : spi.o (.text:EUSCI_A_SPI_enable)
-                  00005bde    00000016                              : spi.o (.text:EUSCI_B_SPI_enable)
-                  00005bf4    00000016     grlib.a : context.obj (.text:Graphics_setForegroundColor)
-                  00005c0a    00000016             : display.obj (.text:Graphics_translateColorOnDisplay)
-                  00005c20    00000016     msp432p4xx_driverlib.lib : uart.o (.text:UART_clearInterruptFlag)
-                  00005c36    00000016                              : uart.o (.text:UART_enableModule)
-                  00005c4c    00000016     rtsv7M4_T_le_v4SPD16_eabi.lib : strchr.c.obj (.text:strchr)
-                  00005c62    00000014     msp432p4xx_driverlib.lib : timer32.o (.text:Timer32_clearInterruptFlag)
-                  00005c76    00000014                              : timer32.o (.text:Timer32_enableInterrupt)
-                  00005c8a    00000014                              : timer_a.o (.text:Timer_A_stopTimer)
-                  00005c9e    00000014     rtsv7M4_T_le_v4SPD16_eabi.lib : strlen.c.obj (.text:strlen)
-                  00005cb2    00000012     grlib.a : context.obj (.text:Graphics_clearDisplay)
-                  00005cc4    00000012     rtsv7M4_T_le_v4SPD16_eabi.lib : wcslen.c.obj (.text:wcslen)
-                  00005cd6    00000002     --HOLE-- [fill = 0]
-                  00005cd8    00000010     msp432p4xx_driverlib.lib : adc14.o (.text:ADCIsConversionRunning)
-                  00005ce8    00000010                              : interrupt.o (.text:Interrupt_disableMaster)
-                  00005cf8    00000010                              : interrupt.o (.text:Interrupt_enableMaster)
-                  00005d08    00000010     proj3_main.obj (.text:sleep)
-                  00005d18    0000000e     msp432p4xx_driverlib.lib : timer32.o (.text:Timer32_getValue)
-                  00005d26    0000000e     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
-                  00005d34    0000000c     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_enableModule)
-                  00005d40    0000000c                              : cpu.o (.text:CPU_cpsid)
-                  00005d4c    0000000c                              : cpu.o (.text:CPU_cpsie)
-                  00005d58    0000000c     startup_msp432p401r_ccs.obj (.text:Reset_Handler)
-                  00005d64    0000000c     LED.obj (.text:TurnOff_BLB)
-                  00005d70    0000000c     LED.obj (.text:TurnOff_BLG)
-                  00005d7c    0000000c     LED.obj (.text:TurnOff_BLR)
-                  00005d88    0000000c     LED.obj (.text:TurnOff_LL1)
-                  00005d94    0000000c     LED.obj (.text:TurnOff_LLB)
-                  00005da0    0000000c     LED.obj (.text:TurnOff_LLG)
-                  00005dac    0000000c     LED.obj (.text:TurnOff_LLR)
-                  00005db8    0000000c     LED.obj (.text:TurnOn_BLB)
-                  00005dc4    0000000c     LED.obj (.text:TurnOn_BLG)
-                  00005dd0    0000000c     LED.obj (.text:TurnOn_BLR)
-                  00005ddc    0000000c     LED.obj (.text:TurnOn_LL1)
-                  00005de8    0000000c     LED.obj (.text:TurnOn_LLG)
-                  00005df4    0000000c     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init)
-                  00005e00    0000000c     UART.obj (.text:getEnteredChar)
-                  00005e0c    0000000c     Joystick.obj (.text:getJoystickModified)
-                  00005e18    0000000c     Timer.obj (.text:getTimerExpiredFlag)
-                  00005e24    0000000c     UART.obj (.text:getUartModified)
-                  00005e30    0000000c     Joystick.obj (.text:getXCoordinate)
-                  00005e3c    0000000c     Joystick.obj (.text:getYCoordinate)
-                  00005e48    0000000c     UART.obj (.text:resetChar)
-                  00005e54    0000000c     Joystick.obj (.text:setJoystickModifiedFalse)
-                  00005e60    0000000c     Timer.obj (.text:setTimerExpiredFlagFalse)
-                  00005e6c    0000000c     UART.obj (.text:setUartModifiedFalse)
-                  00005e78    0000000c     Joystick.obj (.text:startADC)
-                  00005e84    0000000a     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_Flush)
-                  00005e8e    0000000a     rtsv7M4_T_le_v4SPD16_eabi.lib : sprintf.c.obj (.text:_outc)
-                  00005e98    00000008                                   : errno.c.obj (.text:__aeabi_errno_addr)
-                  00005ea0    00000004     msp432p4xx_driverlib.lib : cpu.o (.text:CPU_wfi)
-                  00005ea4    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
-                  00005ea8    00000004                                   : exit.c.obj (.text:abort:abort)
+                  00000fb0    00000438     proj3_main.obj (.text:main)
+                  000013e8    00000390     grlib.a : image.obj (.text:Graphics_drawImage)
+                  00001778    00000270     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_a)
+                  000019e8    000001d8     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_PixelDrawMultiple)
+                  00001bc0    000001d0     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_g)
+                  00001d90    000001c6     proj3_main.obj (.text:drawColorMixerScreen)
+                  00001f56    000001b6     rtsv7M4_T_le_v4SPD16_eabi.lib : fd_add_t2.asm.obj (.text)
+                  0000210c    0000019c     msp432p4xx_driverlib.lib : cs.o (.text:CS_setDCOFrequency)
+                  000022a8    00000190     proj3_main.obj (.text:colorValLogic)
+                  00002438    00000160     msp432p4xx_driverlib.lib : adc14.o (.text:_getIndexForMemRegister)
+                  00002598    0000014e     proj3_main.obj (.text:drawCursorLogic)
+                  000026e6    00000002     startup_msp432p401r_ccs.obj (.text:Default_Handler)
+                  000026e8    00000144     msp432p4xx_driverlib.lib : timer_a.o (.text:privateTimer_AProcessClockSourceDivider)
+                  0000282c    0000013c     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_e)
+                  00002968    00000136                                   : fd_div_t2.asm.obj (.text)
+                  00002a9e    00000002                                   : div0.asm.obj (.text)
+                  00002aa0    00000135     proj3_main.obj (.text:drawButtonScreen)
+                  00002bd5    00000003     --HOLE-- [fill = 0]
+                  00002bd8    00000134     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_SetDrawFrame)
+                  00002d0c    00000134     Joystick.obj (.text:Joystick_refresh)
+                  00002e40    00000130     msp432p4xx_driverlib.lib : cs.o (.text:CS_initClockSignal)
+                  00002f70    0000012c     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_Init)
+                  0000309c    00000125     proj3_main.obj (.text:drawInstructionsScreen)
+                  000031c1    00000003     --HOLE-- [fill = 0]
+                  000031c4    00000124     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:fcvt)
+                  000032e8    0000011c     msp432p4xx_driverlib.lib : uart.o (.text:UART_initModule)
+                  00003404    00000112     grlib.a : rectangle.obj (.text:Graphics_fillRectangle)
+                  00003516    00000002     --HOLE-- [fill = 0]
+                  00003518    00000110     rtsv7M4_T_le_v4SPD16_eabi.lib : s_scalbn.c.obj (.text:scalbn)
+                  00003628    000000fc                                   : fd_mul_t2.asm.obj (.text)
+                  00003724    000000f1     proj3_main.obj (.text:drawJoystickScreen)
+                  00003815    00000003     --HOLE-- [fill = 0]
+                  00003818    000000d0     proj3_main.obj (.text:drawUartScreen)
+                  000038e8    000000b4     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_configureConversionMemory)
+                  0000399c    000000b4                              : adc14.o (.text:ADC14_configureMultiSequenceMode)
+                  00003a50    000000b1     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_ltostr)
+                  00003b01    00000001     --HOLE-- [fill = 0]
+                  00003b02    000000b0     msp432p4xx_driverlib.lib : spi.o (.text:SPI_initMaster)
+                  00003bb2    00000002     --HOLE-- [fill = 0]
+                  00003bb4    0000009e     proj3_main.obj (.text:drawMenuScreen)
+                  00003c52    0000009c     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_RectFill)
+                  00003cee    0000009c     grlib.a : line.obj (.text:Graphics_drawLineH)
+                  00003d8a    0000009c     rtsv7M4_T_le_v4SPD16_eabi.lib : memcpy_t2.asm.obj (.text)
+                  00003e26    00000096                                   : ull_div_t2.asm.obj (.text)
+                  00003ebc    00000094     msp432p4xx_driverlib.lib : sysctl_a.o (.text:SysCtl_A_getTLVInfo)
+                  00003f50    00000090     proj3_main.obj (.text:drawTimerScreen)
+                  00003fe0    0000008c     Timer.obj (.text:InitSystemTiming)
+                  0000406c    00000088     msp432p4xx_driverlib.lib : cs.o (.text:CS_tuneDCOFrequency)
+                  000040f4    00000088                              : gpio.o (.text:GPIO_setAsPeripheralModuleFunctionInputPin)
+                  0000417c    00000088                              : gpio.o (.text:GPIO_setAsPeripheralModuleFunctionOutputPin)
+                  00004204    00000086     rtsv7M4_T_le_v4SPD16_eabi.lib : fd_cmp_t2.asm.obj (.text:__aeabi_cdcmple)
+                  0000428a    00000086                                   : fd_cmp_t2.asm.obj (.text:__aeabi_cdrcmple)
+                  00004310    00000080     msp432p4xx_driverlib.lib : interrupt.o (.text:Interrupt_enableInterrupt)
+                  00004390    00000080     UART.obj (.text:UART_SetBaud_Enable)
+                  00004410    00000080     proj3_main.obj (.text:drawTitleScreen)
+                  00004490    00000080     proj3_main.obj (.text:initColorPWM)
+                  00004510    0000007a     rtsv7M4_T_le_v4SPD16_eabi.lib : memset_t2.asm.obj (.text)
+                  0000458a    00000002     --HOLE-- [fill = 0]
+                  0000458c    00000078     system_msp432p401r.obj (.text:SystemInit)
+                  00004604    00000074     msp432p4xx_driverlib.lib : timer_a.o (.text:Timer_A_generatePWM)
+                  00004678    0000006e     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_mcpy)
+                  000046e6    00000002     --HOLE-- [fill = 0]
+                  000046e8    0000006c     grlib.a : image.obj (.text:Graphics_convertPalette)
+                  00004754    00000068     proj3_main.obj (.text:Application_construct)
+                  000047bc    00000068     msp432p4xx_driverlib.lib : timer32.o (.text:Timer32_initModule)
+                  00004824    00000068     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
+                  0000488c    00000067     proj3_main.obj (.text:updateTimerValue)
+                  000048f3    00000001     --HOLE-- [fill = 0]
+                  000048f4    00000064     Button.obj (.text:BB1tapped)
+                  00004958    00000064     Button.obj (.text:BB2tapped)
+                  000049bc    00000064     Button.obj (.text:JSBtapped)
+                  00004a20    00000064     Button.obj (.text:LB1tapped)
+                  00004a84    00000064     Button.obj (.text:LB2tapped)
+                  00004ae8    00000064     rtsv7M4_T_le_v4SPD16_eabi.lib : s_frexp.c.obj (.text:frexp)
+                  00004b4c    00000060     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_LineDrawH)
+                  00004bac    00000060     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_LineDrawV)
+                  00004c0c    0000005c     msp432p4xx_driverlib.lib : interrupt.o (.text:Interrupt_registerInterrupt)
+                  00004c68    00000058                              : gpio.o (.text:GPIO_setAsInputPinWithPullUpResistor)
+                  00004cc0    00000058     Timer.obj (.text:SWTimer_elapsedCycles)
+                  00004d18    00000058     LED.obj (.text:initLEDs)
+                  00004d70    00000056     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_f)
+                  00004dc6    00000002     --HOLE-- [fill = 0]
+                  00004dc8    00000054     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_initModule)
+                  00004e1c    00000054     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_SetOrientation)
+                  00004e70    00000054     Timer.obj (.text:SWTimer_construct)
+                  00004ec4    00000054     rtsv7M4_T_le_v4SPD16_eabi.lib : _ltoa.c.obj (.text:__TI_ltoa)
+                  00004f18    00000052     grlib.a : context.obj (.text:Graphics_initContext)
+                  00004f6a    00000052     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_ecpy)
+                  00004fbc    00000052     proj3_main.obj (.text:initPWMPins)
+                  0000500e    00000002     --HOLE-- [fill = 0]
+                  00005010    00000050     Button.obj (.text:initButtons)
+                  00005060    0000004c     rtsv7M4_T_le_v4SPD16_eabi.lib : atoi.c.obj (.text:atoi)
+                  000050ac    00000048     Joystick.obj (.text:ADC14_IRQHandler)
+                  000050f4    00000048     msp432p4xx_driverlib.lib : flash.o (.text:FlashCtl_setWaitState)
+                  0000513c    00000048     UART.obj (.text:UART_construct)
+                  00005184    00000048     proj3_main.obj (.text:initGraphics)
+                  000051cc    00000048     proj3_main.obj (.text:initTimer)
+                  00005214    00000048     rtsv7M4_T_le_v4SPD16_eabi.lib : fd_toi_t2.asm.obj (.text)
+                  0000525c    00000046     grlib.a : display.obj (.text:Graphics_drawMultiplePixelsOnDisplay)
+                  000052a2    00000002     --HOLE-- [fill = 0]
+                  000052a4    00000044     rtsv7M4_T_le_v4SPD16_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
+                  000052e8    00000044     proj3_main.obj (.text:moveCursorDownLogic)
+                  0000532c    00000044     proj3_main.obj (.text:moveCursorUpLogic)
+                  00005370    00000040     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_PixelDraw)
+                  000053b0    00000040     msp432p4xx_driverlib.lib : gpio.o (.text:GPIO_setAsOutputPin)
+                  000053f0    00000040     grlib.a : string.obj (.text:Graphics_getNumberOfLeadingZeros)
+                  00005430    00000040     HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_SpiInit)
+                  00005470    00000040     msp432p4xx_driverlib.lib : spi.o (.text:is_A_Module)
+                  000054b0    00000040     rtsv7M4_T_le_v4SPD16_eabi.lib : sprintf.c.obj (.text:sprintf)
+                  000054f0    0000003e                                   : _printfi.c.obj (.text:_fcpy)
+                  0000552e    00000002     --HOLE-- [fill = 0]
+                  00005530    0000003c     msp432p4xx_driverlib.lib : gpio.o (.text:GPIO_interruptEdgeSelect)
+                  0000556c    0000003c     Button.obj (.text:PORT1_IRQHandler)
+                  000055a8    0000003a     Button.obj (.text:updateButtons)
+                  000055e2    00000002     --HOLE-- [fill = 0]
+                  000055e4    00000038     HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_writeCommand)
+                  0000561c    00000038     Timer.obj (.text:HWTimerISR)
+                  00005654    00000038     msp432p4xx_driverlib.lib : timer32.o (.text:Timer32_startTimer)
+                  0000568c    00000038     proj3_main.obj (.text:initUart)
+                  000056c4    00000036     grlib.a : display.obj (.text:Graphics_drawHorizontalLineOnDisplay)
+                  000056fa    00000002     --HOLE-- [fill = 0]
+                  000056fc    00000034     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_enableSampleTimer)
+                  00005730    00000034                              : cs.o (.text:CS_setDCOCenteredFrequency)
+                  00005764    00000034     UART.obj (.text:EUSCIA0_IRQHandler)
+                  00005798    00000034     msp432p4xx_driverlib.lib : timer32.o (.text:Timer32_setCount)
+                  000057cc    00000034     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
+                  00005800    00000030     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_clearInterruptFlag)
+                  00005830    00000030                              : adc14.o (.text:ADC14_enableInterrupt)
+                  00005860    00000030     HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_PortInit)
+                  00005890    00000030     msp432p4xx_driverlib.lib : uart.o (.text:UART_enableInterrupt)
+                  000058c0    00000030                              : uart.o (.text:UART_receiveData)
+                  000058f0    00000030     proj3_main.obj (.text:initBuzzerPWM)
+                  00005920    00000030     Joystick.obj (.text:initJoyStick)
+                  00005950    0000002e     rtsv7M4_T_le_v4SPD16_eabi.lib : i_tofd_t2.asm.obj (.text)
+                  0000597e    00000002     --HOLE-- [fill = 0]
+                  00005980    0000002c     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_getInterruptStatus)
+                  000059ac    0000002c                              : adc14.o (.text:ADC14_toggleConversionTrigger)
+                  000059d8    0000002c     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_ClearScreen)
+                  00005a04    0000002c     grlib.a : display.obj (.text:Graphics_drawPixelOnDisplay)
+                  00005a30    0000002c     HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_writeData)
+                  00005a5c    0000002c     proj3_main.obj (.text:initialize)
+                  00005a88    0000002c     proj3_main.obj (.text:resetBLED)
+                  00005ab4    0000002a     Timer.obj (.text:SWTimer_expired)
+                  00005ade    0000002a     Button.obj (.text:initButton)
+                  00005b08    00000028     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_enableConversion)
+                  00005b30    00000028                              : adc14.o (.text:ADC14_getResult)
+                  00005b58    00000028     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_ColorTranslate)
+                  00005b80    00000028     msp432p4xx_driverlib.lib : gpio.o (.text:GPIO_clearInterruptFlag)
+                  00005ba8    00000028                              : gpio.o (.text:GPIO_enableInterrupt)
+                  00005bd0    00000028                              : gpio.o (.text:GPIO_setOutputHighOnPin)
+                  00005bf8    00000028                              : gpio.o (.text:GPIO_setOutputLowOnPin)
+                  00005c20    00000028                              : pcm.o (.text:PCM_gotoLPM0)
+                  00005c48    00000028     Timer.obj (.text:T32_INT1_IRQHandler)
+                  00005c70    00000028     msp432p4xx_driverlib.lib : timer_a.o (.text:Timer_A_setCompareValue)
+                  00005c98    00000026     Joystick.obj (.text:initADC)
+                  00005cbe    00000002     --HOLE-- [fill = 0]
+                  00005cc0    00000024     msp432p4xx_driverlib.lib : gpio.o (.text:GPIO_getInterruptStatus)
+                  00005ce4    00000024     Timer.obj (.text:SWTimer_start)
+                  00005d08    00000024     msp432p4xx_driverlib.lib : wdt_a.o (.text:WDT_A_holdTimer)
+                  00005d2c    00000020     Button.obj (.text:PORT3_IRQHandler)
+                  00005d4c    00000020     Button.obj (.text:PORT4_IRQHandler)
+                  00005d6c    00000020     Button.obj (.text:PORT5_IRQHandler)
+                  00005d8c    0000001e     grlib.a : display.obj (.text:Graphics_fillRectangleOnDisplay)
+                  00005daa    0000001e     proj3_main.obj (.text:initBuzzerPWMPins)
+                  00005dc8    0000001e     proj3_main.obj (.text:playBuzzer)
+                  00005de6    0000001c     Joystick.obj (.text:Joystick_construct)
+                  00005e02    0000001c     msp432p4xx_driverlib.lib : spi.o (.text:SPI_enableModule)
+                  00005e1e    0000001c     rtsv7M4_T_le_v4SPD16_eabi.lib : memccpy.c.obj (.text:memccpy)
+                  00005e3a    0000001a     grlib.a : display.obj (.text:Graphics_clearDisplayOnDisplay)
+                  00005e54    0000001a             : context.obj (.text:Graphics_setBackgroundColor)
+                  00005e6e    0000001a             : context.obj (.text:Graphics_setFont)
+                  00005e88    0000001a     rtsv7M4_T_le_v4SPD16_eabi.lib : s_copysign.c.obj (.text:copysign)
+                  00005ea2    00000018     msp432p4xx_driverlib.lib : uart.o (.text:UART_getInterruptStatus)
+                  00005eba    00000018     rtsv7M4_T_le_v4SPD16_eabi.lib : sprintf.c.obj (.text:_outs)
+                  00005ed2    00000018                                   : ll_mul_t2.asm.obj (.text)
+                  00005eea    00000016     msp432p4xx_driverlib.lib : spi.o (.text:EUSCI_A_SPI_enable)
+                  00005f00    00000016                              : spi.o (.text:EUSCI_B_SPI_enable)
+                  00005f16    00000016     grlib.a : context.obj (.text:Graphics_setForegroundColor)
+                  00005f2c    00000016             : display.obj (.text:Graphics_translateColorOnDisplay)
+                  00005f42    00000016     msp432p4xx_driverlib.lib : uart.o (.text:UART_clearInterruptFlag)
+                  00005f58    00000016                              : uart.o (.text:UART_enableModule)
+                  00005f6e    00000016     rtsv7M4_T_le_v4SPD16_eabi.lib : strchr.c.obj (.text:strchr)
+                  00005f84    00000014     msp432p4xx_driverlib.lib : timer32.o (.text:Timer32_clearInterruptFlag)
+                  00005f98    00000014                              : timer32.o (.text:Timer32_enableInterrupt)
+                  00005fac    00000014                              : timer_a.o (.text:Timer_A_stopTimer)
+                  00005fc0    00000014     rtsv7M4_T_le_v4SPD16_eabi.lib : strlen.c.obj (.text:strlen)
+                  00005fd4    00000012     grlib.a : context.obj (.text:Graphics_clearDisplay)
+                  00005fe6    00000012     proj3_main.obj (.text:initJoystick)
+                  00005ff8    00000012     rtsv7M4_T_le_v4SPD16_eabi.lib : wcslen.c.obj (.text:wcslen)
+                  0000600a    00000002     --HOLE-- [fill = 0]
+                  0000600c    00000010     msp432p4xx_driverlib.lib : adc14.o (.text:ADCIsConversionRunning)
+                  0000601c    00000010                              : interrupt.o (.text:Interrupt_disableMaster)
+                  0000602c    00000010                              : interrupt.o (.text:Interrupt_enableMaster)
+                  0000603c    00000010     proj3_main.obj (.text:sleep)
+                  0000604c    0000000e     Joystick.obj (.text:Joystick_isTappedDown)
+                  0000605a    0000000e     Joystick.obj (.text:Joystick_isTappedUp)
+                  00006068    0000000e     msp432p4xx_driverlib.lib : timer32.o (.text:Timer32_getValue)
+                  00006076    0000000e     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
+                  00006084    0000000c     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_enableModule)
+                  00006090    0000000c                              : cpu.o (.text:CPU_cpsid)
+                  0000609c    0000000c                              : cpu.o (.text:CPU_cpsie)
+                  000060a8    0000000c     startup_msp432p401r_ccs.obj (.text:Reset_Handler)
+                  000060b4    0000000c     LED.obj (.text:TurnOff_BLB)
+                  000060c0    0000000c     LED.obj (.text:TurnOff_BLG)
+                  000060cc    0000000c     LED.obj (.text:TurnOff_BLR)
+                  000060d8    0000000c     LED.obj (.text:TurnOff_LL1)
+                  000060e4    0000000c     LED.obj (.text:TurnOff_LLB)
+                  000060f0    0000000c     LED.obj (.text:TurnOff_LLG)
+                  000060fc    0000000c     LED.obj (.text:TurnOff_LLR)
+                  00006108    0000000c     LED.obj (.text:TurnOn_BLB)
+                  00006114    0000000c     LED.obj (.text:TurnOn_BLG)
+                  00006120    0000000c     LED.obj (.text:TurnOn_BLR)
+                  0000612c    0000000c     LED.obj (.text:TurnOn_LL1)
+                  00006138    0000000c     LED.obj (.text:TurnOn_LLG)
+                  00006144    0000000c     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init)
+                  00006150    0000000c     UART.obj (.text:getEnteredChar)
+                  0000615c    0000000c     Joystick.obj (.text:getJoystickModified)
+                  00006168    0000000c     Timer.obj (.text:getTimerExpiredFlag)
+                  00006174    0000000c     UART.obj (.text:getUartModified)
+                  00006180    0000000c     Joystick.obj (.text:getXCoordinate)
+                  0000618c    0000000c     Joystick.obj (.text:getYCoordinate)
+                  00006198    0000000c     UART.obj (.text:resetChar)
+                  000061a4    0000000c     Joystick.obj (.text:setJoystickModifiedFalse)
+                  000061b0    0000000c     Timer.obj (.text:setTimerExpiredFlagFalse)
+                  000061bc    0000000c     UART.obj (.text:setUartModifiedFalse)
+                  000061c8    0000000c     Joystick.obj (.text:startADC)
+                  000061d4    0000000a     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_Flush)
+                  000061de    0000000a     rtsv7M4_T_le_v4SPD16_eabi.lib : sprintf.c.obj (.text:_outc)
+                  000061e8    00000008                                   : errno.c.obj (.text:__aeabi_errno_addr)
+                  000061f0    00000004     msp432p4xx_driverlib.lib : cpu.o (.text:CPU_wfi)
+                  000061f4    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
+                  000061f8    00000004                                   : exit.c.obj (.text:abort:abort)
 
-.const     0    00005eac    00002030     
-                  00005eac    00001630     dino.obj (.const:.string:pixel_dino8BPP_UNCOMP)
-                  000074dc    00000400     dino.obj (.const:palette_dino8BPP_UNCOMP)
-                  000078dc    000002f8     grlib.a : fontfixed6x8.obj (.const:.string:g_pucFontFixed6x8Data)
-                  00007bd4    00000101     rtsv7M4_T_le_v4SPD16_eabi.lib : ctype.c.obj (.const:.string:_ctypes_)
-                  00007cd5    00000003     --HOLE-- [fill = 0]
-                  00007cd8    000000c8     grlib.a : fontfixed6x8.obj (.const:g_sFontFixed6x8)
-                  00007da0    00000080     msp432p4xx_driverlib.lib : adc14.o (.const:_ctlRegs)
-                  00007e20    00000030                              : gpio.o (.const:GPIO_PORT_TO_BASE)
-                  00007e50    00000020     Crystalfontz128x128_ST7735.obj (.const:g_sCrystalfontz128x128_funcs)
-                  00007e70    0000001c     HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj (.const:$P$T0$1)
-                  00007e8c    00000010     UART.obj (.const:$P$T0$1)
-                  00007e9c    00000010     UART.obj (.const:$P$T1$2)
-                  00007eac    00000010     UART.obj (.const:$P$T2$3)
-                  00007ebc    00000010     dino.obj (.const:dino8BPP_UNCOMP)
-                  00007ecc    00000008     Crystalfontz128x128_ST7735.obj (.const:$P$T0$1)
-                  00007ed4    00000008     msp432p4xx_driverlib.lib : interrupt.o (.const:g_pulEnRegs)
+.const     0    000061fc    00002030     
+                  000061fc    00001630     dino.obj (.const:.string:pixel_dino8BPP_UNCOMP)
+                  0000782c    00000400     dino.obj (.const:palette_dino8BPP_UNCOMP)
+                  00007c2c    000002f8     grlib.a : fontfixed6x8.obj (.const:.string:g_pucFontFixed6x8Data)
+                  00007f24    00000101     rtsv7M4_T_le_v4SPD16_eabi.lib : ctype.c.obj (.const:.string:_ctypes_)
+                  00008025    00000003     --HOLE-- [fill = 0]
+                  00008028    000000c8     grlib.a : fontfixed6x8.obj (.const:g_sFontFixed6x8)
+                  000080f0    00000080     msp432p4xx_driverlib.lib : adc14.o (.const:_ctlRegs)
+                  00008170    00000030                              : gpio.o (.const:GPIO_PORT_TO_BASE)
+                  000081a0    00000020     Crystalfontz128x128_ST7735.obj (.const:g_sCrystalfontz128x128_funcs)
+                  000081c0    0000001c     HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj (.const:$P$T0$1)
+                  000081dc    00000010     UART.obj (.const:$P$T0$1)
+                  000081ec    00000010     UART.obj (.const:$P$T1$2)
+                  000081fc    00000010     UART.obj (.const:$P$T2$3)
+                  0000820c    00000010     dino.obj (.const:dino8BPP_UNCOMP)
+                  0000821c    00000008     Crystalfontz128x128_ST7735.obj (.const:$P$T0$1)
+                  00008224    00000008     msp432p4xx_driverlib.lib : interrupt.o (.const:g_pulEnRegs)
 
-.cinit     0    00007ee0    00000058     
-                  00007ee0    0000001f     (.cinit..data.load) [load image, compression = lzss]
-                  00007eff    00000001     --HOLE-- [fill = 0]
-                  00007f00    0000000c     (__TI_handler_table)
-                  00007f0c    00000004     --HOLE-- [fill = 0]
-                  00007f10    00000008     (.cinit..bss.load) [load image, compression = zero_init]
-                  00007f18    00000008     (.cinit..vtable.load) [load image, compression = zero_init]
-                  00007f20    00000018     (__TI_cinit_table)
+.cinit     0    00008230    00000058     
+                  00008230    0000001f     (.cinit..data.load) [load image, compression = lzss]
+                  0000824f    00000001     --HOLE-- [fill = 0]
+                  00008250    0000000c     (__TI_handler_table)
+                  0000825c    00000004     --HOLE-- [fill = 0]
+                  00008260    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  00008268    00000008     (.cinit..vtable.load) [load image, compression = zero_init]
+                  00008270    00000018     (__TI_cinit_table)
 
 .init_array 
 *          0    00000000    00000000     UNINITIALIZED
@@ -310,33 +313,31 @@ section   page    origin      length       input sections
 .vtable    0    20000000    000000e8     UNINITIALIZED
                   20000000    000000e8     msp432p4xx_driverlib.lib : interrupt.o (.vtable)
 
-.bss       0    200000e8    000004a7     UNINITIALIZED
+.bss       0    200000e8    00000467     UNINITIALIZED
                   200000e8    00000400     grlib.a : image.obj (.bss:g_pulConvertedPalette)
-                  200004e8    00000034     proj3_main.obj (.bss:uart)
-                  2000051c    00000002     (.common:Lcd_ScreenHeigth)
-                  2000051e    00000002     (.common:Lcd_ScreenWidth)
-                  20000520    00000010     Button.obj (.bss:debounceTimer$10)
-                  20000530    00000010     Button.obj (.bss:debounceTimer$2)
-                  20000540    00000010     Button.obj (.bss:debounceTimer$4)
-                  20000550    00000010     Button.obj (.bss:debounceTimer$6)
-                  20000560    00000010     Button.obj (.bss:debounceTimer$8)
-                  20000570    0000000c     proj3_main.obj (.bss:joystick)
-                  2000057c    00000002     (.common:Lcd_TouchTrim)
-                  2000057e    00000001     (.common:Lcd_FlagRead)
-                  2000057f    00000001     (.common:Lcd_FontSolid)
-                  20000580    00000008     Timer.obj (.bss)
-                  20000588    00000005     Button.obj (.bss)
-                  2000058d    00000001     (.common:Lcd_Orientation)
-                  2000058e    00000001     (.common:Lcd_PenSolid)
+                  200004e8    00000010     Button.obj (.bss:debounceTimer$10)
+                  200004f8    00000010     Button.obj (.bss:debounceTimer$2)
+                  20000508    00000010     Button.obj (.bss:debounceTimer$4)
+                  20000518    00000010     Button.obj (.bss:debounceTimer$6)
+                  20000528    00000010     Button.obj (.bss:debounceTimer$8)
+                  20000538    00000008     Timer.obj (.bss)
+                  20000540    00000005     Button.obj (.bss)
+                  20000545    00000001     (.common:Lcd_FlagRead)
+                  20000546    00000002     (.common:Lcd_ScreenHeigth)
+                  20000548    00000002     (.common:Lcd_ScreenWidth)
+                  2000054a    00000002     (.common:Lcd_TouchTrim)
+                  2000054c    00000001     (.common:Lcd_FontSolid)
+                  2000054d    00000001     (.common:Lcd_Orientation)
+                  2000054e    00000001     (.common:Lcd_PenSolid)
 
-.data      0    20000590    00000034     UNINITIALIZED
-                  20000590    00000010     Joystick.obj (.data)
-                  200005a0    00000010     Crystalfontz128x128_ST7735.obj (.data:g_sCrystalfontz128x128)
-                  200005b0    00000008     Timer.obj (.data)
-                  200005b8    00000005     Button.obj (.data)
-                  200005bd    00000002     UART.obj (.data)
-                  200005bf    00000001     --HOLE--
-                  200005c0    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : errno.c.obj (.data)
+.data      0    20000550    00000034     UNINITIALIZED
+                  20000550    00000010     Joystick.obj (.data)
+                  20000560    00000010     Crystalfontz128x128_ST7735.obj (.data:g_sCrystalfontz128x128)
+                  20000570    00000008     Timer.obj (.data)
+                  20000578    00000005     Button.obj (.data)
+                  2000057d    00000002     UART.obj (.data)
+                  2000057f    00000001     --HOLE--
+                  20000580    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : errno.c.obj (.data)
 
 .stack     0    2000fe00    00000200     UNINITIALIZED
                   2000fe00    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.stack)
@@ -351,19 +352,19 @@ MODULE SUMMARY
        ------                                               ----    -------   -------
     .\
        dino.obj                                             0       6720      0      
-       proj3_main.obj                                       4218    0         128    
+       proj3_main.obj                                       4732    0         0      
        system_msp432p401r.obj                               120     0         0      
     +--+----------------------------------------------------+-------+---------+---------+
-       Total:                                               4338    6720      128    
+       Total:                                               4852    6720      0      
                                                                                      
     .\HAL\
        Button.obj                                           836     0         180    
+       Joystick.obj                                         582     0         32     
        Timer.obj                                            510     0         32     
        UART.obj                                             300     48        4      
-       Joystick.obj                                         246     0         32     
        LED.obj                                              232     0         0      
     +--+----------------------------------------------------+-------+---------+---------+
-       Total:                                               2124    48        248    
+       Total:                                               2460    48        248    
                                                                                      
     .\LcdDriver\
        Crystalfontz128x128_ST7735.obj                       1670    40        52     
@@ -442,20 +443,20 @@ MODULE SUMMARY
        Stack:                                               0       0         1024   
        Linker Generated:                                    0       83        0      
     +--+----------------------------------------------------+-------+---------+---------+
-       Grand Total:                                         23969   8548      3972   
+       Grand Total:                                         24819   8548      3844   
 
 
 LINKER GENERATED COPY TABLES
 
-__TI_cinit_table @ 00007f20 records: 3, size/record: 8, table size: 24
-	.data: load addr=00007ee0, load size=0000001f bytes, run addr=20000590, run size=00000034 bytes, compression=lzss
-	.bss: load addr=00007f10, load size=00000008 bytes, run addr=200000e8, run size=000004a7 bytes, compression=zero_init
-	.vtable: load addr=00007f18, load size=00000008 bytes, run addr=20000000, run size=000000e8 bytes, compression=zero_init
+__TI_cinit_table @ 00008270 records: 3, size/record: 8, table size: 24
+	.data: load addr=00008230, load size=0000001f bytes, run addr=20000550, run size=00000034 bytes, compression=lzss
+	.bss: load addr=00008260, load size=00000008 bytes, run addr=200000e8, run size=00000467 bytes, compression=zero_init
+	.vtable: load addr=00008268, load size=00000008 bytes, run addr=20000000, run size=000000e8 bytes, compression=zero_init
 
 
 LINKER GENERATED HANDLER TABLE
 
-__TI_handler_table @ 00007f00 records: 3, size/record: 4, table size: 12
+__TI_handler_table @ 00008250 records: 3, size/record: 4, table size: 12
 	index: 0, handler: __TI_zero_init
 	index: 1, handler: __TI_decompress_lzss
 	index: 2, handler: __TI_decompress_none
@@ -465,295 +466,299 @@ GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name
 
 address   name                                       
 -------   ----                                       
-00004db5  ADC14_IRQHandler                           
-00004db5  ADC14_IRQHandler                           
-000054c5  ADC14_clearInterruptFlag                   
-00003575  ADC14_configureConversionMemory            
-00003629  ADC14_configureMultiSequenceMode           
-000057cd  ADC14_enableConversion                     
-000054f5  ADC14_enableInterrupt                      
-00005d35  ADC14_enableModule                         
-000053c1  ADC14_enableSampleTimer                    
-00005645  ADC14_getInterruptStatus                   
-000057f5  ADC14_getResult                            
-00004ad1  ADC14_initModule                           
-00005671  ADC14_toggleConversionTrigger              
-00001f07  AES256_IRQHandler                          
-0000445d  Application_construct                      
-000045fd  BB1tapped                                  
-00004661  BB2tapped                                  
-00001f07  BusFault_Handler                           
-00005ea9  C$$EXIT                                    
-00001f07  COMP_E0_IRQHandler                         
-00001f07  COMP_E1_IRQHandler                         
-00005d41  CPU_cpsid                                  
-00005d4d  CPU_cpsie                                  
-00005ea1  CPU_wfi                                    
-00001f07  CS_IRQHandler                              
-000029b9  CS_initClockSignal                         
-000053f5  CS_setDCOCenteredFrequency                 
-00001f09  CS_setDCOFrequency                         
-00003cf9  CS_tuneDCOFrequency                        
-00002ae9  Crystalfontz128x128_Init                   
-00002885  Crystalfontz128x128_SetDrawFrame           
-00004b25  Crystalfontz128x128_SetOrientation         
-00001f07  DMA_ERR_IRQHandler                         
-00001f07  DMA_INT0_IRQHandler                        
-00001f07  DMA_INT1_IRQHandler                        
-00001f07  DMA_INT2_IRQHandler                        
-00001f07  DMA_INT3_IRQHandler                        
-00001f07  DebugMon_Handler                           
-00001f07  Default_Handler                            
-00005429  EUSCIA0_IRQHandler                         
-00005429  EUSCIA0_IRQHandler                         
-00001f07  EUSCIA1_IRQHandler                         
-00001f07  EUSCIA2_IRQHandler                         
-00001f07  EUSCIA3_IRQHandler                         
-00001f07  EUSCIB0_IRQHandler                         
-00001f07  EUSCIB1_IRQHandler                         
-00001f07  EUSCIB2_IRQHandler                         
-00001f07  EUSCIB3_IRQHandler                         
-00005bc9  EUSCI_A_SPI_enable                         
-00005bdf  EUSCI_B_SPI_enable                         
-00001f07  FLCTL_IRQHandler                           
-00001f07  FPU_IRQHandler                             
-00004dfd  FlashCtl_setWaitState                      
-00005845  GPIO_clearInterruptFlag                    
-0000586d  GPIO_enableInterrupt                       
-00005985  GPIO_getInterruptStatus                    
-000051f5  GPIO_interruptEdgeSelect                   
-00004971  GPIO_setAsInputPinWithPullUpResistor       
-00005075  GPIO_setAsOutputPin                        
-00003d81  GPIO_setAsPeripheralModuleFunctionInputPin 
-00003e09  GPIO_setAsPeripheralModuleFunctionOutputPin
-00005895  GPIO_setOutputHighOnPin                    
-000058bd  GPIO_setOutputLowOnPin                     
-00005cb3  Graphics_clearDisplay                      
-00005aff  Graphics_clearDisplayOnDisplay             
-00005389  Graphics_drawHorizontalLineOnDisplay       
-000013a9  Graphics_drawImage                         
-0000397b  Graphics_drawLineH                         
-00004f65  Graphics_drawMultiplePixelsOnDisplay       
-000056c9  Graphics_drawPixelOnDisplay                
+000050ad  ADC14_IRQHandler                           
+000050ad  ADC14_IRQHandler                           
+00005801  ADC14_clearInterruptFlag                   
+000038e9  ADC14_configureConversionMemory            
+0000399d  ADC14_configureMultiSequenceMode           
+00005b09  ADC14_enableConversion                     
+00005831  ADC14_enableInterrupt                      
+00006085  ADC14_enableModule                         
+000056fd  ADC14_enableSampleTimer                    
+00005981  ADC14_getInterruptStatus                   
+00005b31  ADC14_getResult                            
+00004dc9  ADC14_initModule                           
+000059ad  ADC14_toggleConversionTrigger              
+000026e7  AES256_IRQHandler                          
+00004755  Application_construct                      
+000048f5  BB1tapped                                  
+00004959  BB2tapped                                  
+000026e7  BusFault_Handler                           
+000061f9  C$$EXIT                                    
+000026e7  COMP_E0_IRQHandler                         
+000026e7  COMP_E1_IRQHandler                         
+00006091  CPU_cpsid                                  
+0000609d  CPU_cpsie                                  
+000061f1  CPU_wfi                                    
+000026e7  CS_IRQHandler                              
+00002e41  CS_initClockSignal                         
+00005731  CS_setDCOCenteredFrequency                 
+0000210d  CS_setDCOFrequency                         
+0000406d  CS_tuneDCOFrequency                        
+00002f71  Crystalfontz128x128_Init                   
+00002bd9  Crystalfontz128x128_SetDrawFrame           
+00004e1d  Crystalfontz128x128_SetOrientation         
+000026e7  DMA_ERR_IRQHandler                         
+000026e7  DMA_INT0_IRQHandler                        
+000026e7  DMA_INT1_IRQHandler                        
+000026e7  DMA_INT2_IRQHandler                        
+000026e7  DMA_INT3_IRQHandler                        
+000026e7  DebugMon_Handler                           
+000026e7  Default_Handler                            
+00005765  EUSCIA0_IRQHandler                         
+00005765  EUSCIA0_IRQHandler                         
+000026e7  EUSCIA1_IRQHandler                         
+000026e7  EUSCIA2_IRQHandler                         
+000026e7  EUSCIA3_IRQHandler                         
+000026e7  EUSCIB0_IRQHandler                         
+000026e7  EUSCIB1_IRQHandler                         
+000026e7  EUSCIB2_IRQHandler                         
+000026e7  EUSCIB3_IRQHandler                         
+00005eeb  EUSCI_A_SPI_enable                         
+00005f01  EUSCI_B_SPI_enable                         
+000026e7  FLCTL_IRQHandler                           
+000026e7  FPU_IRQHandler                             
+000050f5  FlashCtl_setWaitState                      
+00005b81  GPIO_clearInterruptFlag                    
+00005ba9  GPIO_enableInterrupt                       
+00005cc1  GPIO_getInterruptStatus                    
+00005531  GPIO_interruptEdgeSelect                   
+00004c69  GPIO_setAsInputPinWithPullUpResistor       
+000053b1  GPIO_setAsOutputPin                        
+000040f5  GPIO_setAsPeripheralModuleFunctionInputPin 
+0000417d  GPIO_setAsPeripheralModuleFunctionOutputPin
+00005bd1  GPIO_setOutputHighOnPin                    
+00005bf9  GPIO_setOutputLowOnPin                     
+00005fd5  Graphics_clearDisplay                      
+00005e3b  Graphics_clearDisplayOnDisplay             
+000056c5  Graphics_drawHorizontalLineOnDisplay       
+000013e9  Graphics_drawImage                         
+00003cef  Graphics_drawLineH                         
+0000525d  Graphics_drawMultiplePixelsOnDisplay       
+00005a05  Graphics_drawPixelOnDisplay                
 00000b33  Graphics_drawString                        
-00003097  Graphics_fillRectangle                     
-00005a51  Graphics_fillRectangleOnDisplay            
-00004c21  Graphics_initContext                       
-00005b19  Graphics_setBackgroundColor                
-00005b33  Graphics_setFont                           
-00005bf5  Graphics_setForegroundColor                
-00005c0b  Graphics_translateColorOnDisplay           
-00005525  HAL_LCD_PortInit                           
-000050f5  HAL_LCD_SpiInit                            
-000052a9  HAL_LCD_writeCommand                       
-000056f5  HAL_LCD_writeData                          
-00001f07  HardFault_Handler                          
-00003c6d  InitSystemTiming                           
-00005ce9  Interrupt_disableMaster                    
-00003f9d  Interrupt_enableInterrupt                  
-00005cf9  Interrupt_enableMaster                     
-00004915  Interrupt_registerInterrupt                
-000046c5  JSBtapped                                  
-00005aab  Joystick_construct                         
-00004729  LB1tapped                                  
-0000478d  LB2tapped                                  
-2000057e  Lcd_FlagRead                               
-2000057f  Lcd_FontSolid                              
-2000058d  Lcd_Orientation                            
-2000058e  Lcd_PenSolid                               
-2000051c  Lcd_ScreenHeigth                           
-2000051e  Lcd_ScreenWidth                            
-2000057c  Lcd_TouchTrim                              
-00001f07  MemManage_Handler                          
-00001f07  NMI_Handler                                
-00001f07  PCM_IRQHandler                             
-000058e5  PCM_gotoLPM0                               
-00005231  PORT1_IRQHandler                           
-00005231  PORT1_IRQHandler                           
-00001f07  PORT2_IRQHandler                           
-000059f1  PORT3_IRQHandler                           
-000059f1  PORT3_IRQHandler                           
-00005a11  PORT4_IRQHandler                           
-00005a11  PORT4_IRQHandler                           
-00005a31  PORT5_IRQHandler                           
-00005a31  PORT5_IRQHandler                           
-00001f07  PORT6_IRQHandler                           
-00001f07  PSS_IRQHandler                             
-00001f07  PendSV_Handler                             
-00001f07  RTC_C_IRQHandler                           
-00005d59  Reset_Handler                              
-00005ac7  SPI_enableModule                           
-0000378f  SPI_initMaster                             
-00001f07  SVC_Handler                                
-00004b79  SWTimer_construct                          
-000049c9  SWTimer_elapsedCycles                      
-00005779  SWTimer_expired                            
-000059a9  SWTimer_start                              
-00003b49  SysCtl_A_getTLVInfo                        
-00001f07  SysTick_Handler                            
-00004295  SystemInit                                 
-0000590d  T32_INT1_IRQHandler                        
-0000590d  T32_INT1_IRQHandler                        
-00001f07  T32_INT2_IRQHandler                        
-00001f07  T32_INTC_IRQHandler                        
-00001f07  TA0_0_IRQHandler                           
-00001f07  TA0_N_IRQHandler                           
-00001f07  TA1_0_IRQHandler                           
-00001f07  TA1_N_IRQHandler                           
-00001f07  TA2_0_IRQHandler                           
-00001f07  TA2_N_IRQHandler                           
-00001f07  TA3_0_IRQHandler                           
-00001f07  TA3_N_IRQHandler                           
-00005c63  Timer32_clearInterruptFlag                 
-00005c77  Timer32_enableInterrupt                    
-00005d19  Timer32_getValue                           
-000044c5  Timer32_initModule                         
-0000545d  Timer32_setCount                           
-000052e1  Timer32_startTimer                         
-00005319  TimerExpired                               
-0000430d  Timer_A_generatePWM                        
-00005935  Timer_A_setCompareValue                    
-00005c8b  Timer_A_stopTimer                          
-00005d65  TurnOff_BLB                                
-00005d71  TurnOff_BLG                                
-00005d7d  TurnOff_BLR                                
-00005d89  TurnOff_LL1                                
-00005d95  TurnOff_LLB                                
-00005da1  TurnOff_LLG                                
-00005dad  TurnOff_LLR                                
-00005db9  TurnOn_BLB                                 
-00005dc5  TurnOn_BLG                                 
-00005dd1  TurnOn_BLR                                 
-00005ddd  TurnOn_LL1                                 
-00005de9  TurnOn_LLG                                 
-0000401d  UART_SetBaud_Enable                        
-00005c21  UART_clearInterruptFlag                    
-00004e45  UART_construct                             
-00005555  UART_enableInterrupt                       
-00005c37  UART_enableModule                          
-00005b67  UART_getInterruptStatus                    
-00002e61  UART_initModule                            
-00005585  UART_receiveData                           
-00001f07  UsageFault_Handler                         
+00003405  Graphics_fillRectangle                     
+00005d8d  Graphics_fillRectangleOnDisplay            
+00004f19  Graphics_initContext                       
+00005e55  Graphics_setBackgroundColor                
+00005e6f  Graphics_setFont                           
+00005f17  Graphics_setForegroundColor                
+00005f2d  Graphics_translateColorOnDisplay           
+00005861  HAL_LCD_PortInit                           
+00005431  HAL_LCD_SpiInit                            
+000055e5  HAL_LCD_writeCommand                       
+00005a31  HAL_LCD_writeData                          
+0000561d  HWTimerISR                                 
+000026e7  HardFault_Handler                          
+00003fe1  InitSystemTiming                           
+0000601d  Interrupt_disableMaster                    
+00004311  Interrupt_enableInterrupt                  
+0000602d  Interrupt_enableMaster                     
+00004c0d  Interrupt_registerInterrupt                
+000049bd  JSBtapped                                  
+00005de7  Joystick_construct                         
+0000604d  Joystick_isTappedDown                      
+0000605b  Joystick_isTappedUp                        
+00002d0d  Joystick_refresh                           
+00004a21  LB1tapped                                  
+00004a85  LB2tapped                                  
+20000545  Lcd_FlagRead                               
+2000054c  Lcd_FontSolid                              
+2000054d  Lcd_Orientation                            
+2000054e  Lcd_PenSolid                               
+20000546  Lcd_ScreenHeigth                           
+20000548  Lcd_ScreenWidth                            
+2000054a  Lcd_TouchTrim                              
+000026e7  MemManage_Handler                          
+000026e7  NMI_Handler                                
+000026e7  PCM_IRQHandler                             
+00005c21  PCM_gotoLPM0                               
+0000556d  PORT1_IRQHandler                           
+0000556d  PORT1_IRQHandler                           
+000026e7  PORT2_IRQHandler                           
+00005d2d  PORT3_IRQHandler                           
+00005d2d  PORT3_IRQHandler                           
+00005d4d  PORT4_IRQHandler                           
+00005d4d  PORT4_IRQHandler                           
+00005d6d  PORT5_IRQHandler                           
+00005d6d  PORT5_IRQHandler                           
+000026e7  PORT6_IRQHandler                           
+000026e7  PSS_IRQHandler                             
+000026e7  PendSV_Handler                             
+000026e7  RTC_C_IRQHandler                           
+000060a9  Reset_Handler                              
+00005e03  SPI_enableModule                           
+00003b03  SPI_initMaster                             
+000026e7  SVC_Handler                                
+00004e71  SWTimer_construct                          
+00004cc1  SWTimer_elapsedCycles                      
+00005ab5  SWTimer_expired                            
+00005ce5  SWTimer_start                              
+00003ebd  SysCtl_A_getTLVInfo                        
+000026e7  SysTick_Handler                            
+0000458d  SystemInit                                 
+00005c49  T32_INT1_IRQHandler                        
+00005c49  T32_INT1_IRQHandler                        
+000026e7  T32_INT2_IRQHandler                        
+000026e7  T32_INTC_IRQHandler                        
+000026e7  TA0_0_IRQHandler                           
+000026e7  TA0_N_IRQHandler                           
+000026e7  TA1_0_IRQHandler                           
+000026e7  TA1_N_IRQHandler                           
+000026e7  TA2_0_IRQHandler                           
+000026e7  TA2_N_IRQHandler                           
+000026e7  TA3_0_IRQHandler                           
+000026e7  TA3_N_IRQHandler                           
+00005f85  Timer32_clearInterruptFlag                 
+00005f99  Timer32_enableInterrupt                    
+00006069  Timer32_getValue                           
+000047bd  Timer32_initModule                         
+00005799  Timer32_setCount                           
+00005655  Timer32_startTimer                         
+00004605  Timer_A_generatePWM                        
+00005c71  Timer_A_setCompareValue                    
+00005fad  Timer_A_stopTimer                          
+000060b5  TurnOff_BLB                                
+000060c1  TurnOff_BLG                                
+000060cd  TurnOff_BLR                                
+000060d9  TurnOff_LL1                                
+000060e5  TurnOff_LLB                                
+000060f1  TurnOff_LLG                                
+000060fd  TurnOff_LLR                                
+00006109  TurnOn_BLB                                 
+00006115  TurnOn_BLG                                 
+00006121  TurnOn_BLR                                 
+0000612d  TurnOn_LL1                                 
+00006139  TurnOn_LLG                                 
+00004391  UART_SetBaud_Enable                        
+00005f43  UART_clearInterruptFlag                    
+0000513d  UART_construct                             
+00005891  UART_enableInterrupt                       
+00005f59  UART_enableModule                          
+00005ea3  UART_getInterruptStatus                    
+000032e9  UART_initModule                            
+000058c1  UART_receiveData                           
+000026e7  UsageFault_Handler                         
 4000480c  WDTCTL_SYM                                 
-00001f07  WDT_A_IRQHandler                           
-000059cd  WDT_A_holdTimer                            
+000026e7  WDT_A_IRQHandler                           
+00005d09  WDT_A_holdTimer                            
 20010000  __STACK_END                                
 00000200  __STACK_SIZE                               
-00007f20  __TI_CINIT_Base                            
-00007f38  __TI_CINIT_Limit                           
-00007f00  __TI_Handler_Table_Base                    
-00007f0c  __TI_Handler_Table_Limit                   
-00004fad  __TI_auto_init_nobinit_nopinit             
-0000452d  __TI_decompress_lzss                       
-00005d27  __TI_decompress_none                       
-00004bcd  __TI_ltoa                                  
+00008270  __TI_CINIT_Base                            
+00008288  __TI_CINIT_Limit                           
+00008250  __TI_Handler_Table_Base                    
+0000825c  __TI_Handler_Table_Limit                   
+000052a5  __TI_auto_init_nobinit_nopinit             
+00004825  __TI_decompress_lzss                       
+00006077  __TI_decompress_none                       
+00004ec5  __TI_ltoa                                  
 ffffffff  __TI_pprof_out_hndl                        
 000000e5  __TI_printfi                               
 ffffffff  __TI_prof_data_size                        
 ffffffff  __TI_prof_data_start                       
 00000000  __TI_static_base__                         
-00005df5  __TI_zero_init                             
-00003e91  __aeabi_cdcmpeq                            
-00003e91  __aeabi_cdcmple                            
-00003f17  __aeabi_cdrcmple                           
-00004f1d  __aeabi_d2iz                               
-00001d5b  __aeabi_dadd                               
-00002615  __aeabi_ddiv                               
-000032b9  __aeabi_dmul                               
-00001d51  __aeabi_dsub                               
-00005e99  __aeabi_errno_addr                         
-00005615  __aeabi_i2d                                
-0000274b  __aeabi_idiv0                              
-0000274b  __aeabi_ldiv0                              
-00005bb1  __aeabi_lmul                               
-00004219  __aeabi_memclr                             
-00004219  __aeabi_memclr4                            
-00004219  __aeabi_memclr8                            
-00003a17  __aeabi_memcpy                             
-00003a17  __aeabi_memcpy4                            
-00003a17  __aeabi_memcpy8                            
-0000421b  __aeabi_memset                             
-0000421b  __aeabi_memset4                            
-0000421b  __aeabi_memset8                            
-00003ab3  __aeabi_uldivmod                           
+00006145  __TI_zero_init                             
+00004205  __aeabi_cdcmpeq                            
+00004205  __aeabi_cdcmple                            
+0000428b  __aeabi_cdrcmple                           
+00005215  __aeabi_d2iz                               
+00001f61  __aeabi_dadd                               
+00002969  __aeabi_ddiv                               
+00003629  __aeabi_dmul                               
+00001f57  __aeabi_dsub                               
+000061e9  __aeabi_errno_addr                         
+00005951  __aeabi_i2d                                
+00002a9f  __aeabi_idiv0                              
+00002a9f  __aeabi_ldiv0                              
+00005ed3  __aeabi_lmul                               
+00004511  __aeabi_memclr                             
+00004511  __aeabi_memclr4                            
+00004511  __aeabi_memclr8                            
+00003d8b  __aeabi_memcpy                             
+00003d8b  __aeabi_memcpy4                            
+00003d8b  __aeabi_memcpy8                            
+00004513  __aeabi_memset                             
+00004513  __aeabi_memset4                            
+00004513  __aeabi_memset8                            
+00003e27  __aeabi_uldivmod                           
 ffffffff  __binit__                                  
 ffffffff  __c_args__                                 
 UNDEFED   __mpu_init                                 
 2000fe00  __stack                                    
 20000000  __start___llvm_prf_cnts                    
 20000000  __stop___llvm_prf_cnts                     
-00005491  _c_int00_noargs                            
-00007bd4  _ctypes_                                   
+000057cd  _c_int00_noargs                            
+00007f24  _ctypes_                                   
 UNDEFED   _system_post_cinit                         
-00005ea5  _system_pre_init                           
-00005ea9  abort                                      
-00004d69  atoi                                       
+000061f5  _system_pre_init                           
+000061f9  abort                                      
+00005061  atoi                                       
 ffffffff  binit                                      
-000020a5  colorValLogic                              
-00005b4d  copysign                                   
-00005b4d  copysignl                                  
-00007ebc  dino8BPP_UNCOMP                            
-0000274d  drawButtonScreen                           
-00002f7d  drawColorMixerScreen                       
-000033b5  drawCursorLogic                            
-00002c15  drawInstructionsScreen                     
-000034a9  drawJoystickScreen                         
-00003841  drawMenuScreen                             
-00003bdd  drawTimerScreen                            
-0000409d  drawTitleScreen                            
-0000419d  drawUartScreen                             
-200005c0  errno                                      
-000047f1  frexp                                      
-000047f1  frexpl                                     
+000022a9  colorValLogic                              
+00005e89  copysign                                   
+00005e89  copysignl                                  
+0000820c  dino8BPP_UNCOMP                            
+00002aa1  drawButtonScreen                           
+00001d91  drawColorMixerScreen                       
+00002599  drawCursorLogic                            
+0000309d  drawInstructionsScreen                     
+00003725  drawJoystickScreen                         
+00003bb5  drawMenuScreen                             
+00003f51  drawTimerScreen                            
+00004411  drawTitleScreen                            
+00003819  drawUartScreen                             
+20000580  errno                                      
+00004ae9  frexp                                      
+00004ae9  frexpl                                     
 20000000  g_pfnRAMVectors                            
-200005a0  g_sCrystalfontz128x128                     
-00007e50  g_sCrystalfontz128x128_funcs               
-00007cd8  g_sFontFixed6x8                            
-00005e01  getEnteredChar                             
-00005e0d  getJoystickModified                        
-00005e19  getTimerExpiredFlag                        
-00005e25  getUartModified                            
-00005e31  getXCoordinate                             
-00005e3d  getYCoordinate                             
-0000595d  initADC                                    
-000057a3  initButton                                 
-00004d19  initButtons                                
-000055b5  initBuzzerPWM                              
-00005a6f  initBuzzerPWMPins                          
-0000411d  initColorPWM                               
-00004e8d  initGraphics                               
-000055e5  initJoyStick                               
-00005b99  initJoystick                               
-00004a21  initLEDs                                   
-00004cc5  initPWMPins                                
-00004ed5  initTimer                                  
-00005351  initUart                                   
-00005721  initialize                                 
+20000560  g_sCrystalfontz128x128                     
+000081a0  g_sCrystalfontz128x128_funcs               
+00008028  g_sFontFixed6x8                            
+00006151  getEnteredChar                             
+0000615d  getJoystickModified                        
+00006169  getTimerExpiredFlag                        
+00006175  getUartModified                            
+00006181  getXCoordinate                             
+0000618d  getYCoordinate                             
+00005c99  initADC                                    
+00005adf  initButton                                 
+00005011  initButtons                                
+000058f1  initBuzzerPWM                              
+00005dab  initBuzzerPWMPins                          
+00004491  initColorPWM                               
+00005185  initGraphics                               
+00005921  initJoyStick                               
+00005fe7  initJoystick                               
+00004d19  initLEDs                                   
+00004fbd  initPWMPins                                
+000051cd  initTimer                                  
+0000568d  initUart                                   
+00005a5d  initialize                                 
 00000000  interruptVectors                           
-000031a9  ldexp                                      
-000031a9  ldexpl                                     
+00003519  ldexp                                      
+00003519  ldexpl                                     
 00000fb1  main                                       
-00005ae3  memccpy                                    
-00003a17  memcpy                                     
-00004221  memset                                     
-00004ff1  moveCursorLogic                            
-00005a8d  playBuzzer                                 
-0000574d  resetBLED                                  
-00005e49  resetChar                                  
-000031a9  scalbn                                     
-000031a9  scalbnl                                    
-00005e55  setJoystickModifiedFalse                   
-00005e61  setTimerExpiredFlagFalse                   
-00005e6d  setUartModifiedFalse                       
-00005d09  sleep                                      
-00005175  sprintf                                    
-00005e79  startADC                                   
-00005c4d  strchr                                     
-00005c9f  strlen                                     
-0000526d  updateButtons                              
-00004595  updateTimerValue                           
-00005cc5  wcslen                                     
+00005e1f  memccpy                                    
+00003d8b  memcpy                                     
+00004519  memset                                     
+000052e9  moveCursorDownLogic                        
+0000532d  moveCursorUpLogic                          
+00005dc9  playBuzzer                                 
+00005a89  resetBLED                                  
+00006199  resetChar                                  
+00003519  scalbn                                     
+00003519  scalbnl                                    
+000061a5  setJoystickModifiedFalse                   
+000061b1  setTimerExpiredFlagFalse                   
+000061bd  setUartModifiedFalse                       
+0000603d  sleep                                      
+000054b1  sprintf                                    
+000061c9  startADC                                   
+00005f6f  strchr                                     
+00005fc1  strlen                                     
+000055a9  updateButtons                              
+0000488d  updateTimerValue                           
+00005ff9  wcslen                                     
 
 
 GLOBAL SYMBOLS: SORTED BY Symbol Address 
@@ -766,278 +771,282 @@ address   name
 00000200  __STACK_SIZE                               
 00000b33  Graphics_drawString                        
 00000fb1  main                                       
-000013a9  Graphics_drawImage                         
-00001d51  __aeabi_dsub                               
-00001d5b  __aeabi_dadd                               
-00001f07  AES256_IRQHandler                          
-00001f07  BusFault_Handler                           
-00001f07  COMP_E0_IRQHandler                         
-00001f07  COMP_E1_IRQHandler                         
-00001f07  CS_IRQHandler                              
-00001f07  DMA_ERR_IRQHandler                         
-00001f07  DMA_INT0_IRQHandler                        
-00001f07  DMA_INT1_IRQHandler                        
-00001f07  DMA_INT2_IRQHandler                        
-00001f07  DMA_INT3_IRQHandler                        
-00001f07  DebugMon_Handler                           
-00001f07  Default_Handler                            
-00001f07  EUSCIA1_IRQHandler                         
-00001f07  EUSCIA2_IRQHandler                         
-00001f07  EUSCIA3_IRQHandler                         
-00001f07  EUSCIB0_IRQHandler                         
-00001f07  EUSCIB1_IRQHandler                         
-00001f07  EUSCIB2_IRQHandler                         
-00001f07  EUSCIB3_IRQHandler                         
-00001f07  FLCTL_IRQHandler                           
-00001f07  FPU_IRQHandler                             
-00001f07  HardFault_Handler                          
-00001f07  MemManage_Handler                          
-00001f07  NMI_Handler                                
-00001f07  PCM_IRQHandler                             
-00001f07  PORT2_IRQHandler                           
-00001f07  PORT6_IRQHandler                           
-00001f07  PSS_IRQHandler                             
-00001f07  PendSV_Handler                             
-00001f07  RTC_C_IRQHandler                           
-00001f07  SVC_Handler                                
-00001f07  SysTick_Handler                            
-00001f07  T32_INT2_IRQHandler                        
-00001f07  T32_INTC_IRQHandler                        
-00001f07  TA0_0_IRQHandler                           
-00001f07  TA0_N_IRQHandler                           
-00001f07  TA1_0_IRQHandler                           
-00001f07  TA1_N_IRQHandler                           
-00001f07  TA2_0_IRQHandler                           
-00001f07  TA2_N_IRQHandler                           
-00001f07  TA3_0_IRQHandler                           
-00001f07  TA3_N_IRQHandler                           
-00001f07  UsageFault_Handler                         
-00001f07  WDT_A_IRQHandler                           
-00001f09  CS_setDCOFrequency                         
-000020a5  colorValLogic                              
-00002615  __aeabi_ddiv                               
-0000274b  __aeabi_idiv0                              
-0000274b  __aeabi_ldiv0                              
-0000274d  drawButtonScreen                           
-00002885  Crystalfontz128x128_SetDrawFrame           
-000029b9  CS_initClockSignal                         
-00002ae9  Crystalfontz128x128_Init                   
-00002c15  drawInstructionsScreen                     
-00002e61  UART_initModule                            
-00002f7d  drawColorMixerScreen                       
-00003097  Graphics_fillRectangle                     
-000031a9  ldexp                                      
-000031a9  ldexpl                                     
-000031a9  scalbn                                     
-000031a9  scalbnl                                    
-000032b9  __aeabi_dmul                               
-000033b5  drawCursorLogic                            
-000034a9  drawJoystickScreen                         
-00003575  ADC14_configureConversionMemory            
-00003629  ADC14_configureMultiSequenceMode           
-0000378f  SPI_initMaster                             
-00003841  drawMenuScreen                             
-0000397b  Graphics_drawLineH                         
-00003a17  __aeabi_memcpy                             
-00003a17  __aeabi_memcpy4                            
-00003a17  __aeabi_memcpy8                            
-00003a17  memcpy                                     
-00003ab3  __aeabi_uldivmod                           
-00003b49  SysCtl_A_getTLVInfo                        
-00003bdd  drawTimerScreen                            
-00003c6d  InitSystemTiming                           
-00003cf9  CS_tuneDCOFrequency                        
-00003d81  GPIO_setAsPeripheralModuleFunctionInputPin 
-00003e09  GPIO_setAsPeripheralModuleFunctionOutputPin
-00003e91  __aeabi_cdcmpeq                            
-00003e91  __aeabi_cdcmple                            
-00003f17  __aeabi_cdrcmple                           
-00003f9d  Interrupt_enableInterrupt                  
-0000401d  UART_SetBaud_Enable                        
-0000409d  drawTitleScreen                            
-0000411d  initColorPWM                               
-0000419d  drawUartScreen                             
-00004219  __aeabi_memclr                             
-00004219  __aeabi_memclr4                            
-00004219  __aeabi_memclr8                            
-0000421b  __aeabi_memset                             
-0000421b  __aeabi_memset4                            
-0000421b  __aeabi_memset8                            
-00004221  memset                                     
-00004295  SystemInit                                 
-0000430d  Timer_A_generatePWM                        
-0000445d  Application_construct                      
-000044c5  Timer32_initModule                         
-0000452d  __TI_decompress_lzss                       
-00004595  updateTimerValue                           
-000045fd  BB1tapped                                  
-00004661  BB2tapped                                  
-000046c5  JSBtapped                                  
-00004729  LB1tapped                                  
-0000478d  LB2tapped                                  
-000047f1  frexp                                      
-000047f1  frexpl                                     
-00004915  Interrupt_registerInterrupt                
-00004971  GPIO_setAsInputPinWithPullUpResistor       
-000049c9  SWTimer_elapsedCycles                      
-00004a21  initLEDs                                   
-00004ad1  ADC14_initModule                           
-00004b25  Crystalfontz128x128_SetOrientation         
-00004b79  SWTimer_construct                          
-00004bcd  __TI_ltoa                                  
-00004c21  Graphics_initContext                       
-00004cc5  initPWMPins                                
-00004d19  initButtons                                
-00004d69  atoi                                       
-00004db5  ADC14_IRQHandler                           
-00004db5  ADC14_IRQHandler                           
-00004dfd  FlashCtl_setWaitState                      
-00004e45  UART_construct                             
-00004e8d  initGraphics                               
-00004ed5  initTimer                                  
-00004f1d  __aeabi_d2iz                               
-00004f65  Graphics_drawMultiplePixelsOnDisplay       
-00004fad  __TI_auto_init_nobinit_nopinit             
-00004ff1  moveCursorLogic                            
-00005075  GPIO_setAsOutputPin                        
-000050f5  HAL_LCD_SpiInit                            
-00005175  sprintf                                    
-000051f5  GPIO_interruptEdgeSelect                   
-00005231  PORT1_IRQHandler                           
-00005231  PORT1_IRQHandler                           
-0000526d  updateButtons                              
-000052a9  HAL_LCD_writeCommand                       
-000052e1  Timer32_startTimer                         
-00005319  TimerExpired                               
-00005351  initUart                                   
-00005389  Graphics_drawHorizontalLineOnDisplay       
-000053c1  ADC14_enableSampleTimer                    
-000053f5  CS_setDCOCenteredFrequency                 
-00005429  EUSCIA0_IRQHandler                         
-00005429  EUSCIA0_IRQHandler                         
-0000545d  Timer32_setCount                           
-00005491  _c_int00_noargs                            
-000054c5  ADC14_clearInterruptFlag                   
-000054f5  ADC14_enableInterrupt                      
-00005525  HAL_LCD_PortInit                           
-00005555  UART_enableInterrupt                       
-00005585  UART_receiveData                           
-000055b5  initBuzzerPWM                              
-000055e5  initJoyStick                               
-00005615  __aeabi_i2d                                
-00005645  ADC14_getInterruptStatus                   
-00005671  ADC14_toggleConversionTrigger              
-000056c9  Graphics_drawPixelOnDisplay                
-000056f5  HAL_LCD_writeData                          
-00005721  initialize                                 
-0000574d  resetBLED                                  
-00005779  SWTimer_expired                            
-000057a3  initButton                                 
-000057cd  ADC14_enableConversion                     
-000057f5  ADC14_getResult                            
-00005845  GPIO_clearInterruptFlag                    
-0000586d  GPIO_enableInterrupt                       
-00005895  GPIO_setOutputHighOnPin                    
-000058bd  GPIO_setOutputLowOnPin                     
-000058e5  PCM_gotoLPM0                               
-0000590d  T32_INT1_IRQHandler                        
-0000590d  T32_INT1_IRQHandler                        
-00005935  Timer_A_setCompareValue                    
-0000595d  initADC                                    
-00005985  GPIO_getInterruptStatus                    
-000059a9  SWTimer_start                              
-000059cd  WDT_A_holdTimer                            
-000059f1  PORT3_IRQHandler                           
-000059f1  PORT3_IRQHandler                           
-00005a11  PORT4_IRQHandler                           
-00005a11  PORT4_IRQHandler                           
-00005a31  PORT5_IRQHandler                           
-00005a31  PORT5_IRQHandler                           
-00005a51  Graphics_fillRectangleOnDisplay            
-00005a6f  initBuzzerPWMPins                          
-00005a8d  playBuzzer                                 
-00005aab  Joystick_construct                         
-00005ac7  SPI_enableModule                           
-00005ae3  memccpy                                    
-00005aff  Graphics_clearDisplayOnDisplay             
-00005b19  Graphics_setBackgroundColor                
-00005b33  Graphics_setFont                           
-00005b4d  copysign                                   
-00005b4d  copysignl                                  
-00005b67  UART_getInterruptStatus                    
-00005b99  initJoystick                               
-00005bb1  __aeabi_lmul                               
-00005bc9  EUSCI_A_SPI_enable                         
-00005bdf  EUSCI_B_SPI_enable                         
-00005bf5  Graphics_setForegroundColor                
-00005c0b  Graphics_translateColorOnDisplay           
-00005c21  UART_clearInterruptFlag                    
-00005c37  UART_enableModule                          
-00005c4d  strchr                                     
-00005c63  Timer32_clearInterruptFlag                 
-00005c77  Timer32_enableInterrupt                    
-00005c8b  Timer_A_stopTimer                          
-00005c9f  strlen                                     
-00005cb3  Graphics_clearDisplay                      
-00005cc5  wcslen                                     
-00005ce9  Interrupt_disableMaster                    
-00005cf9  Interrupt_enableMaster                     
-00005d09  sleep                                      
-00005d19  Timer32_getValue                           
-00005d27  __TI_decompress_none                       
-00005d35  ADC14_enableModule                         
-00005d41  CPU_cpsid                                  
-00005d4d  CPU_cpsie                                  
-00005d59  Reset_Handler                              
-00005d65  TurnOff_BLB                                
-00005d71  TurnOff_BLG                                
-00005d7d  TurnOff_BLR                                
-00005d89  TurnOff_LL1                                
-00005d95  TurnOff_LLB                                
-00005da1  TurnOff_LLG                                
-00005dad  TurnOff_LLR                                
-00005db9  TurnOn_BLB                                 
-00005dc5  TurnOn_BLG                                 
-00005dd1  TurnOn_BLR                                 
-00005ddd  TurnOn_LL1                                 
-00005de9  TurnOn_LLG                                 
-00005df5  __TI_zero_init                             
-00005e01  getEnteredChar                             
-00005e0d  getJoystickModified                        
-00005e19  getTimerExpiredFlag                        
-00005e25  getUartModified                            
-00005e31  getXCoordinate                             
-00005e3d  getYCoordinate                             
-00005e49  resetChar                                  
-00005e55  setJoystickModifiedFalse                   
-00005e61  setTimerExpiredFlagFalse                   
-00005e6d  setUartModifiedFalse                       
-00005e79  startADC                                   
-00005e99  __aeabi_errno_addr                         
-00005ea1  CPU_wfi                                    
-00005ea5  _system_pre_init                           
-00005ea9  C$$EXIT                                    
-00005ea9  abort                                      
-00007bd4  _ctypes_                                   
-00007cd8  g_sFontFixed6x8                            
-00007e50  g_sCrystalfontz128x128_funcs               
-00007ebc  dino8BPP_UNCOMP                            
-00007f00  __TI_Handler_Table_Base                    
-00007f0c  __TI_Handler_Table_Limit                   
-00007f20  __TI_CINIT_Base                            
-00007f38  __TI_CINIT_Limit                           
+000013e9  Graphics_drawImage                         
+00001d91  drawColorMixerScreen                       
+00001f57  __aeabi_dsub                               
+00001f61  __aeabi_dadd                               
+0000210d  CS_setDCOFrequency                         
+000022a9  colorValLogic                              
+00002599  drawCursorLogic                            
+000026e7  AES256_IRQHandler                          
+000026e7  BusFault_Handler                           
+000026e7  COMP_E0_IRQHandler                         
+000026e7  COMP_E1_IRQHandler                         
+000026e7  CS_IRQHandler                              
+000026e7  DMA_ERR_IRQHandler                         
+000026e7  DMA_INT0_IRQHandler                        
+000026e7  DMA_INT1_IRQHandler                        
+000026e7  DMA_INT2_IRQHandler                        
+000026e7  DMA_INT3_IRQHandler                        
+000026e7  DebugMon_Handler                           
+000026e7  Default_Handler                            
+000026e7  EUSCIA1_IRQHandler                         
+000026e7  EUSCIA2_IRQHandler                         
+000026e7  EUSCIA3_IRQHandler                         
+000026e7  EUSCIB0_IRQHandler                         
+000026e7  EUSCIB1_IRQHandler                         
+000026e7  EUSCIB2_IRQHandler                         
+000026e7  EUSCIB3_IRQHandler                         
+000026e7  FLCTL_IRQHandler                           
+000026e7  FPU_IRQHandler                             
+000026e7  HardFault_Handler                          
+000026e7  MemManage_Handler                          
+000026e7  NMI_Handler                                
+000026e7  PCM_IRQHandler                             
+000026e7  PORT2_IRQHandler                           
+000026e7  PORT6_IRQHandler                           
+000026e7  PSS_IRQHandler                             
+000026e7  PendSV_Handler                             
+000026e7  RTC_C_IRQHandler                           
+000026e7  SVC_Handler                                
+000026e7  SysTick_Handler                            
+000026e7  T32_INT2_IRQHandler                        
+000026e7  T32_INTC_IRQHandler                        
+000026e7  TA0_0_IRQHandler                           
+000026e7  TA0_N_IRQHandler                           
+000026e7  TA1_0_IRQHandler                           
+000026e7  TA1_N_IRQHandler                           
+000026e7  TA2_0_IRQHandler                           
+000026e7  TA2_N_IRQHandler                           
+000026e7  TA3_0_IRQHandler                           
+000026e7  TA3_N_IRQHandler                           
+000026e7  UsageFault_Handler                         
+000026e7  WDT_A_IRQHandler                           
+00002969  __aeabi_ddiv                               
+00002a9f  __aeabi_idiv0                              
+00002a9f  __aeabi_ldiv0                              
+00002aa1  drawButtonScreen                           
+00002bd9  Crystalfontz128x128_SetDrawFrame           
+00002d0d  Joystick_refresh                           
+00002e41  CS_initClockSignal                         
+00002f71  Crystalfontz128x128_Init                   
+0000309d  drawInstructionsScreen                     
+000032e9  UART_initModule                            
+00003405  Graphics_fillRectangle                     
+00003519  ldexp                                      
+00003519  ldexpl                                     
+00003519  scalbn                                     
+00003519  scalbnl                                    
+00003629  __aeabi_dmul                               
+00003725  drawJoystickScreen                         
+00003819  drawUartScreen                             
+000038e9  ADC14_configureConversionMemory            
+0000399d  ADC14_configureMultiSequenceMode           
+00003b03  SPI_initMaster                             
+00003bb5  drawMenuScreen                             
+00003cef  Graphics_drawLineH                         
+00003d8b  __aeabi_memcpy                             
+00003d8b  __aeabi_memcpy4                            
+00003d8b  __aeabi_memcpy8                            
+00003d8b  memcpy                                     
+00003e27  __aeabi_uldivmod                           
+00003ebd  SysCtl_A_getTLVInfo                        
+00003f51  drawTimerScreen                            
+00003fe1  InitSystemTiming                           
+0000406d  CS_tuneDCOFrequency                        
+000040f5  GPIO_setAsPeripheralModuleFunctionInputPin 
+0000417d  GPIO_setAsPeripheralModuleFunctionOutputPin
+00004205  __aeabi_cdcmpeq                            
+00004205  __aeabi_cdcmple                            
+0000428b  __aeabi_cdrcmple                           
+00004311  Interrupt_enableInterrupt                  
+00004391  UART_SetBaud_Enable                        
+00004411  drawTitleScreen                            
+00004491  initColorPWM                               
+00004511  __aeabi_memclr                             
+00004511  __aeabi_memclr4                            
+00004511  __aeabi_memclr8                            
+00004513  __aeabi_memset                             
+00004513  __aeabi_memset4                            
+00004513  __aeabi_memset8                            
+00004519  memset                                     
+0000458d  SystemInit                                 
+00004605  Timer_A_generatePWM                        
+00004755  Application_construct                      
+000047bd  Timer32_initModule                         
+00004825  __TI_decompress_lzss                       
+0000488d  updateTimerValue                           
+000048f5  BB1tapped                                  
+00004959  BB2tapped                                  
+000049bd  JSBtapped                                  
+00004a21  LB1tapped                                  
+00004a85  LB2tapped                                  
+00004ae9  frexp                                      
+00004ae9  frexpl                                     
+00004c0d  Interrupt_registerInterrupt                
+00004c69  GPIO_setAsInputPinWithPullUpResistor       
+00004cc1  SWTimer_elapsedCycles                      
+00004d19  initLEDs                                   
+00004dc9  ADC14_initModule                           
+00004e1d  Crystalfontz128x128_SetOrientation         
+00004e71  SWTimer_construct                          
+00004ec5  __TI_ltoa                                  
+00004f19  Graphics_initContext                       
+00004fbd  initPWMPins                                
+00005011  initButtons                                
+00005061  atoi                                       
+000050ad  ADC14_IRQHandler                           
+000050ad  ADC14_IRQHandler                           
+000050f5  FlashCtl_setWaitState                      
+0000513d  UART_construct                             
+00005185  initGraphics                               
+000051cd  initTimer                                  
+00005215  __aeabi_d2iz                               
+0000525d  Graphics_drawMultiplePixelsOnDisplay       
+000052a5  __TI_auto_init_nobinit_nopinit             
+000052e9  moveCursorDownLogic                        
+0000532d  moveCursorUpLogic                          
+000053b1  GPIO_setAsOutputPin                        
+00005431  HAL_LCD_SpiInit                            
+000054b1  sprintf                                    
+00005531  GPIO_interruptEdgeSelect                   
+0000556d  PORT1_IRQHandler                           
+0000556d  PORT1_IRQHandler                           
+000055a9  updateButtons                              
+000055e5  HAL_LCD_writeCommand                       
+0000561d  HWTimerISR                                 
+00005655  Timer32_startTimer                         
+0000568d  initUart                                   
+000056c5  Graphics_drawHorizontalLineOnDisplay       
+000056fd  ADC14_enableSampleTimer                    
+00005731  CS_setDCOCenteredFrequency                 
+00005765  EUSCIA0_IRQHandler                         
+00005765  EUSCIA0_IRQHandler                         
+00005799  Timer32_setCount                           
+000057cd  _c_int00_noargs                            
+00005801  ADC14_clearInterruptFlag                   
+00005831  ADC14_enableInterrupt                      
+00005861  HAL_LCD_PortInit                           
+00005891  UART_enableInterrupt                       
+000058c1  UART_receiveData                           
+000058f1  initBuzzerPWM                              
+00005921  initJoyStick                               
+00005951  __aeabi_i2d                                
+00005981  ADC14_getInterruptStatus                   
+000059ad  ADC14_toggleConversionTrigger              
+00005a05  Graphics_drawPixelOnDisplay                
+00005a31  HAL_LCD_writeData                          
+00005a5d  initialize                                 
+00005a89  resetBLED                                  
+00005ab5  SWTimer_expired                            
+00005adf  initButton                                 
+00005b09  ADC14_enableConversion                     
+00005b31  ADC14_getResult                            
+00005b81  GPIO_clearInterruptFlag                    
+00005ba9  GPIO_enableInterrupt                       
+00005bd1  GPIO_setOutputHighOnPin                    
+00005bf9  GPIO_setOutputLowOnPin                     
+00005c21  PCM_gotoLPM0                               
+00005c49  T32_INT1_IRQHandler                        
+00005c49  T32_INT1_IRQHandler                        
+00005c71  Timer_A_setCompareValue                    
+00005c99  initADC                                    
+00005cc1  GPIO_getInterruptStatus                    
+00005ce5  SWTimer_start                              
+00005d09  WDT_A_holdTimer                            
+00005d2d  PORT3_IRQHandler                           
+00005d2d  PORT3_IRQHandler                           
+00005d4d  PORT4_IRQHandler                           
+00005d4d  PORT4_IRQHandler                           
+00005d6d  PORT5_IRQHandler                           
+00005d6d  PORT5_IRQHandler                           
+00005d8d  Graphics_fillRectangleOnDisplay            
+00005dab  initBuzzerPWMPins                          
+00005dc9  playBuzzer                                 
+00005de7  Joystick_construct                         
+00005e03  SPI_enableModule                           
+00005e1f  memccpy                                    
+00005e3b  Graphics_clearDisplayOnDisplay             
+00005e55  Graphics_setBackgroundColor                
+00005e6f  Graphics_setFont                           
+00005e89  copysign                                   
+00005e89  copysignl                                  
+00005ea3  UART_getInterruptStatus                    
+00005ed3  __aeabi_lmul                               
+00005eeb  EUSCI_A_SPI_enable                         
+00005f01  EUSCI_B_SPI_enable                         
+00005f17  Graphics_setForegroundColor                
+00005f2d  Graphics_translateColorOnDisplay           
+00005f43  UART_clearInterruptFlag                    
+00005f59  UART_enableModule                          
+00005f6f  strchr                                     
+00005f85  Timer32_clearInterruptFlag                 
+00005f99  Timer32_enableInterrupt                    
+00005fad  Timer_A_stopTimer                          
+00005fc1  strlen                                     
+00005fd5  Graphics_clearDisplay                      
+00005fe7  initJoystick                               
+00005ff9  wcslen                                     
+0000601d  Interrupt_disableMaster                    
+0000602d  Interrupt_enableMaster                     
+0000603d  sleep                                      
+0000604d  Joystick_isTappedDown                      
+0000605b  Joystick_isTappedUp                        
+00006069  Timer32_getValue                           
+00006077  __TI_decompress_none                       
+00006085  ADC14_enableModule                         
+00006091  CPU_cpsid                                  
+0000609d  CPU_cpsie                                  
+000060a9  Reset_Handler                              
+000060b5  TurnOff_BLB                                
+000060c1  TurnOff_BLG                                
+000060cd  TurnOff_BLR                                
+000060d9  TurnOff_LL1                                
+000060e5  TurnOff_LLB                                
+000060f1  TurnOff_LLG                                
+000060fd  TurnOff_LLR                                
+00006109  TurnOn_BLB                                 
+00006115  TurnOn_BLG                                 
+00006121  TurnOn_BLR                                 
+0000612d  TurnOn_LL1                                 
+00006139  TurnOn_LLG                                 
+00006145  __TI_zero_init                             
+00006151  getEnteredChar                             
+0000615d  getJoystickModified                        
+00006169  getTimerExpiredFlag                        
+00006175  getUartModified                            
+00006181  getXCoordinate                             
+0000618d  getYCoordinate                             
+00006199  resetChar                                  
+000061a5  setJoystickModifiedFalse                   
+000061b1  setTimerExpiredFlagFalse                   
+000061bd  setUartModifiedFalse                       
+000061c9  startADC                                   
+000061e9  __aeabi_errno_addr                         
+000061f1  CPU_wfi                                    
+000061f5  _system_pre_init                           
+000061f9  C$$EXIT                                    
+000061f9  abort                                      
+00007f24  _ctypes_                                   
+00008028  g_sFontFixed6x8                            
+000081a0  g_sCrystalfontz128x128_funcs               
+0000820c  dino8BPP_UNCOMP                            
+00008250  __TI_Handler_Table_Base                    
+0000825c  __TI_Handler_Table_Limit                   
+00008270  __TI_CINIT_Base                            
+00008288  __TI_CINIT_Limit                           
 20000000  __start___llvm_prf_cnts                    
 20000000  __stop___llvm_prf_cnts                     
 20000000  g_pfnRAMVectors                            
-2000051c  Lcd_ScreenHeigth                           
-2000051e  Lcd_ScreenWidth                            
-2000057c  Lcd_TouchTrim                              
-2000057e  Lcd_FlagRead                               
-2000057f  Lcd_FontSolid                              
-2000058d  Lcd_Orientation                            
-2000058e  Lcd_PenSolid                               
-200005a0  g_sCrystalfontz128x128                     
-200005c0  errno                                      
+20000545  Lcd_FlagRead                               
+20000546  Lcd_ScreenHeigth                           
+20000548  Lcd_ScreenWidth                            
+2000054a  Lcd_TouchTrim                              
+2000054c  Lcd_FontSolid                              
+2000054d  Lcd_Orientation                            
+2000054e  Lcd_PenSolid                               
+20000560  g_sCrystalfontz128x128                     
+20000580  errno                                      
 2000fe00  __stack                                    
 20010000  __STACK_END                                
 4000480c  WDTCTL_SYM                                 
@@ -1050,4 +1059,4 @@ ffffffff  binit
 UNDEFED   __mpu_init                                 
 UNDEFED   _system_post_cinit                         
 
-[289 symbols]
+[293 symbols]
